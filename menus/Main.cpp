@@ -442,6 +442,8 @@ void CMenuMain::_Init( void )
 
 	AddItem( achievements );
 	AddItem( gameLogo );
+
+	EngFuncs::CreateMapsList( true );
 }
 
 /*
