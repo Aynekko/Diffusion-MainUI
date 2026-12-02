@@ -8,13 +8,9 @@
 // in the same location
 //=============================================================================//
 
+#pragma once
 #ifndef UTLVECTOR_H
 #define UTLVECTOR_H
-
-#ifdef _WIN32
-#pragma once
-#endif
-
 
 #include <string.h>
 #include "utlmemory.h"
@@ -39,30 +35,30 @@ class CUtlVector
 	typedef A CAllocator;
 public:
 	typedef T ElemType_t;
-	typedef T *iterator;
-	typedef const T *const_iterator;
+	typedef T* iterator;
+	typedef const T* const_iterator;
 
 	// constructor, destructor
 	CUtlVector( int growSize = 0, int initSize = 0 );
-	CUtlVector( T *pMemory, int allocationCount, int numElements = 0 );
+	CUtlVector( T* pMemory, int allocationCount, int numElements = 0 );
 	~CUtlVector();
 
 	// Copy the array.
-	CUtlVector<T, A> &operator=( const CUtlVector<T, A> &other );
+	CUtlVector<T, A>& operator=( const CUtlVector<T, A> &other );
 
 	// element access
-	T &operator[]( int i );
-	const T &operator[]( int i ) const;
-	T &Element( int i );
-	const T &Element( int i ) const;
-	T &Head();
-	const T &Head() const;
-	T &Tail();
-	const T &Tail() const;
+	T& operator[]( int i );
+	const T& operator[]( int i ) const;
+	T& Element( int i );
+	const T& Element( int i ) const;
+	T& Head();
+	const T& Head() const;
+	T& Tail();
+	const T& Tail() const;
 
 	// Gets the base address (can change when adding elements!)
-	T *Base()								{ return m_Memory.Base(); }
-	const T *Base() const					{ return m_Memory.Base(); }
+	T* Base()								{ return m_Memory.Base(); }
+	const T* Base() const					{ return m_Memory.Base(); }
 
 	// Returns the number of elements in the vector
 	int Count() const;
@@ -80,16 +76,16 @@ public:
 	int InsertAfter( int elem );
 
 	// Adds an element, uses copy constructor
-	int AddToHead( const T &src );
-	int AddToTail( const T &src );
-	int InsertBefore( int elem, const T &src );
-	int InsertAfter( int elem, const T &src );
+	int AddToHead( const T& src );
+	int AddToTail( const T& src );
+	int InsertBefore( int elem, const T& src );
+	int InsertAfter( int elem, const T& src );
 
 	// Adds multiple elements, uses default constructor
 	int AddMultipleToHead( int num );
-	int AddMultipleToTail( int num, const T *pToCopy = NULL );
-	int InsertMultipleBefore( int elem, int num, const T *pToCopy = NULL );	// If pToCopy is set, then it's an array of length 'num' and
-	int InsertMultipleAfter( int elem, int num, const T *pToCopy = NULL );
+	int AddMultipleToTail( int num, const T *pToCopy=NULL );
+	int InsertMultipleBefore( int elem, int num, const T *pToCopy=NULL );	// If pToCopy is set, then it's an array of length 'num' and
+	int InsertMultipleAfter( int elem, int num, const T *pToCopy=NULL );
 
 	// Matches desired element count by removing or adding at tail
 	void SetCount( int count );
@@ -104,9 +100,9 @@ public:
 	int AddVectorToTail( CUtlVector<T, A> const &src );
 
 	// Finds an element (element needs operator== defined)
-	int Find( const T &src ) const;
+	int Find( const T& src ) const;
 
-	bool HasElement( const T &src ) const;
+	bool HasElement( const T& src ) const;
 
 	// Makes sure we have enough memory allocated to store a requested # of elements
 	void EnsureCapacity( int num );
@@ -117,8 +113,8 @@ public:
 	// Element removal
 	void FastRemove( int elem );	// doesn't preserve order
 	void Remove( int elem );		// preserves order, shifts elements
-	bool FindAndRemove( const T &src );	// removes first occurrence of src, preserves order, shifts elements
-	bool FindAndFastRemove( const T &src );	// removes first occurrence of src, doesn't preserve order
+	bool FindAndRemove( const T& src );	// removes first occurrence of src, preserves order, shifts elements
+	bool FindAndFastRemove( const T& src );	// removes first occurrence of src, doesn't preserve order
 	void RemoveMultiple( int elem, int num );	// preserves order, shifts elements
 	void RemoveMultipleFromTail( int num );
 	void RemoveAll();				// doesn't deallocate memory
@@ -143,19 +139,19 @@ public:
 
 	// Finds an element within the list using a binary search
 	// You must sort the list before using these or your results will be wrong
-	int		SortedFind( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2, void *pCtx), void *pLessContext ) const;
-	int		SortedFind( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2) ) const;
-	int		SortedFindFirst( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2, void *pCtx), void *pLessContext ) const;
-	int		SortedFindLessOrEqual( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2, void *pCtx), void *pLessContext, int start, int end ) const;
-	int		SortedFindLessOrEqual( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2, void *pCtx), void *pLessContext ) const;
-	int		SortedFindLessOrEqual( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2), int start, int end ) const;
-	int		SortedFindLessOrEqual( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2) ) const;
+	int		SortedFind( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2, void *pCtx ), void *pLessContext ) const;
+	int		SortedFind( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2 ) ) const;
+	int		SortedFindFirst( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2, void *pCtx ), void *pLessContext ) const;
+	int		SortedFindLessOrEqual( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2, void *pCtx ), void *pLessContext, int start, int end ) const;
+	int		SortedFindLessOrEqual( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2, void *pCtx ), void *pLessContext ) const;
+	int		SortedFindLessOrEqual( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2 ), int start, int end ) const;
+	int		SortedFindLessOrEqual( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2 ) ) const;
 
-	int		SortedInsert( const T &src, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2, void *pCtx), void *pLessContext );
-	int		SortedInsert( const T &src, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2) );
+	int		SortedInsert( const T& src, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2, void *pCtx ), void *pLessContext );
+	int		SortedInsert( const T& src, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2 ) );
 
 	// WARNING: The less func for these Sort functions expects -1, 0 for equal, or 1. If you pass only true/false back, you won't get correct sorting.
-	void Sort( int( __cdecl *pfnCompare )(const T *, const T *) );
+	void Sort( int (__cdecl *pfnCompare)(const T *, const T *) );
 
 #ifdef DBGFLAG_VALIDATE
 	void Validate( CValidator &validator, const char *pchName );					// Validate our internal structures
@@ -164,7 +160,7 @@ public:
 
 protected:
 	// Can't copy this unless we explicitly do it!
-	CUtlVector( CUtlVector const & );
+	CUtlVector( CUtlVector const& );
 
 	// Grows the vector
 	void GrowVector( int num = 1 );
@@ -190,7 +186,7 @@ public:
 
 	// constructor, destructor
 	CUtlVectorFixed( int growSize = 0, int initSize = 0 ) : BaseClass( growSize, initSize ) {}
-	CUtlVectorFixed( T *pMemory, int numElements ) : BaseClass( pMemory, numElements ) {}
+	CUtlVectorFixed( T* pMemory, int numElements ) : BaseClass( pMemory, numElements ) {}
 };
 
 //-----------------------------------------------------------------------------
@@ -205,8 +201,8 @@ class CCopyableUtlVectorFixed : public CUtlVectorFixed< T, MAX_SIZE >
 	typedef CUtlVectorFixed< T, MAX_SIZE > BaseClass;
 public:
 	CCopyableUtlVectorFixed( int growSize = 0, int initSize = 0 ) : BaseClass( growSize, initSize ) {}
-	CCopyableUtlVectorFixed( T *pMemory, int numElements ) : BaseClass( pMemory, numElements ) {}
-	CCopyableUtlVectorFixed( CCopyableUtlVectorFixed const &vec ) : BaseClass( 0, 0 ) { this->CopyArray( vec.Base(), vec.Count() ); }
+	CCopyableUtlVectorFixed( T* pMemory, int numElements ) : BaseClass( pMemory, numElements ) {}
+	CCopyableUtlVectorFixed( CCopyableUtlVectorFixed const& vec ) : BaseClass(0,0) { this->CopyArray( vec.Base(), vec.Count() ); }
 };
 
 
@@ -222,23 +218,23 @@ class CCopyableUtlVector : public CUtlVector< T, A >
 	typedef CUtlVector< T, A > BaseClass;
 public:
 	CCopyableUtlVector( int growSize = 0, int initSize = 0 ) : BaseClass( growSize, initSize ) {}
-	CCopyableUtlVector( T *pMemory, int numElements ) : BaseClass( pMemory, numElements ) {}
-	CCopyableUtlVector( CCopyableUtlVector const &vec ) : BaseClass( 0, 0 ) { this->CopyArray( vec.Base(), vec.Count() ); }
-	CCopyableUtlVector( CUtlVector<T, A> const &vec ) : BaseClass( 0, 0 ) { this->CopyArray( vec.Base(), vec.Count() ); }
+	CCopyableUtlVector( T* pMemory, int numElements ) : BaseClass( pMemory, numElements ) {}
+    CCopyableUtlVector( CCopyableUtlVector const& vec ) : BaseClass(0,0) { this->CopyArray( vec.Base(), vec.Count() ); }
+	CCopyableUtlVector( CUtlVector<T,A> const& vec ) : BaseClass( 0, 0 ) { this->CopyArray( vec.Base(), vec.Count() ); }
 };
 
 //-----------------------------------------------------------------------------
 // constructor, destructor
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline CUtlVector<T, A>::CUtlVector( int growSize, int initSize ) :
-	m_Memory( growSize, initSize ), m_Size( 0 )
+inline CUtlVector<T, A>::CUtlVector( int growSize, int initSize )	:
+	m_Memory(growSize, initSize), m_Size(0)
 {
 }
 
 template< typename T, class A >
-inline CUtlVector<T, A>::CUtlVector( T *pMemory, int allocationCount, int numElements ) :
-	m_Memory( pMemory, allocationCount ), m_Size( numElements )
+inline CUtlVector<T, A>::CUtlVector( T* pMemory, int allocationCount, int numElements )	:
+	m_Memory(pMemory, allocationCount), m_Size(numElements)
 {
 }
 
@@ -249,7 +245,7 @@ inline CUtlVector<T, A>::~CUtlVector()
 }
 
 template< typename T, class A >
-inline CUtlVector<T, A> &CUtlVector<T, A>::operator=( const CUtlVector<T, A> &other )
+inline CUtlVector<T, A>& CUtlVector<T, A>::operator=( const CUtlVector<T, A> &other )
 {
 	this->CopyArray( other.Base(), other.Count() );
 	return *this;
@@ -260,56 +256,56 @@ inline CUtlVector<T, A> &CUtlVector<T, A>::operator=( const CUtlVector<T, A> &ot
 // element access
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline T &CUtlVector<T, A>::operator[]( int i )
+inline T& CUtlVector<T, A>::operator[]( int i )
 {
-	DbgAssert( IsValidIndex( i ) );
+	DbgAssert( IsValidIndex(i) );
 	return Base()[i];
 }
 
 template< typename T, class A >
-inline const T &CUtlVector<T, A>::operator[]( int i ) const
+inline const T& CUtlVector<T, A>::operator[]( int i ) const
 {
-	DbgAssert( IsValidIndex( i ) );
+	DbgAssert( IsValidIndex(i) );
 	return Base()[i];
 }
 
 template< typename T, class A >
-inline T &CUtlVector<T, A>::Element( int i )
+inline T& CUtlVector<T, A>::Element( int i )
 {
-	DbgAssert( IsValidIndex( i ) );
+	DbgAssert( IsValidIndex(i) );
 	return Base()[i];
 }
 
 template< typename T, class A >
-inline const T &CUtlVector<T, A>::Element( int i ) const
+inline const T& CUtlVector<T, A>::Element( int i ) const
 {
-	DbgAssert( IsValidIndex( i ) );
+	DbgAssert( IsValidIndex(i) );
 	return Base()[i];
 }
 
 template< typename T, class A >
-inline T &CUtlVector<T, A>::Head()
+inline T& CUtlVector<T, A>::Head()
 {
 	DbgAssert( m_Size > 0 );
 	return m_Memory[0];
 }
 
 template< typename T, class A >
-inline const T &CUtlVector<T, A>::Head() const
+inline const T& CUtlVector<T, A>::Head() const
 {
 	DbgAssert( m_Size > 0 );
 	return m_Memory[0];
 }
 
 template< typename T, class A >
-inline T &CUtlVector<T, A>::Tail()
+inline T& CUtlVector<T, A>::Tail()
 {
 	DbgAssert( m_Size > 0 );
 	return m_Memory[m_Size - 1];
 }
 
 template< typename T, class A >
-inline const T &CUtlVector<T, A>::Tail() const
+inline const T& CUtlVector<T, A>::Tail() const
 {
 	DbgAssert( m_Size > 0 );
 	return m_Memory[m_Size - 1];
@@ -351,7 +347,7 @@ inline int CUtlVector<T, A>::InvalidIndex()
 template< typename T, class A >
 inline void CUtlVector<T, A>::GrowVector( int num )
 {
-	if( m_Size + num > m_Memory.NumAllocated() )
+	if (m_Size + num > m_Memory.NumAllocated())
 	{
 		m_Memory.Grow( m_Size + num - m_Memory.NumAllocated() );
 	}
@@ -366,7 +362,7 @@ inline void CUtlVector<T, A>::GrowVector( int num )
 template< typename T, class A >
 inline void CUtlVector<T, A>::Reverse()
 {
-	T *pBase = Base();
+	T* pBase = Base();
 	int iRight = m_Size - 1;
 	for( int iLeft = 0; iLeft < m_Size / 2; iLeft++ )
 	{
@@ -381,17 +377,17 @@ inline void CUtlVector<T, A>::Reverse()
 // You must sort the list before using or your results will be wrong
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline int CUtlVector<T, A>::SortedFind( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2, void *pCtx), void *pLessContext ) const
+inline int CUtlVector<T, A>::SortedFind( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2, void *pCtx ), void *pLessContext ) const
 {
 	int start = 0, stop = Count() - 1;
-	while( start <= stop )
+	while (start <= stop)
 	{
 		int mid = (start + stop) >> 1;
-		if( pfnLessFunc( Base()[mid], search, pLessContext ) )
+		if ( pfnLessFunc( Base()[mid], search, pLessContext ) )
 		{
 			start = mid + 1;
 		}
-		else if( pfnLessFunc( search, Base()[mid], pLessContext ) )
+		else if ( pfnLessFunc( search, Base()[mid], pLessContext ) )
 		{
 			stop = mid - 1;
 		}
@@ -409,17 +405,17 @@ inline int CUtlVector<T, A>::SortedFind( const T &search, bool( __cdecl *pfnLess
 // You must sort the list before using or your results will be wrong
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline int CUtlVector<T, A>::SortedFind( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2) ) const
+inline int CUtlVector<T, A>::SortedFind( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2 ) ) const
 {
 	int start = 0, stop = Count() - 1;
-	while( start <= stop )
+	while (start <= stop)
 	{
 		int mid = (start + stop) >> 1;
-		if( pfnLessFunc( Base()[mid], search ) )
+		if ( pfnLessFunc( Base()[mid], search ) )
 		{
 			start = mid + 1;
 		}
-		else if( pfnLessFunc( search, Base()[mid] ) )
+		else if ( pfnLessFunc( search, Base()[mid] ) )
 		{
 			stop = mid - 1;
 		}
@@ -438,24 +434,24 @@ inline int CUtlVector<T, A>::SortedFind( const T &search, bool( __cdecl *pfnLess
 // You must sort the list before using or your results will be wrong
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline int CUtlVector<T, A>::SortedFindFirst( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2, void *pCtx), void *pLessContext ) const
+inline int CUtlVector<T, A>::SortedFindFirst( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2, void *pCtx ), void *pLessContext ) const
 {
 	int start = 0, stop = Count() - 1;
-	while( start <= stop )
+	while (start <= stop)
 	{
 		int mid = (start + stop) >> 1;
-		if( pfnLessFunc( Base()[mid], search, pLessContext ) )
+		if ( pfnLessFunc( Base()[mid], search, pLessContext ) )
 		{
 			start = mid + 1;
 		}
-		else if( pfnLessFunc( search, Base()[mid], pLessContext ) )
+		else if ( pfnLessFunc( search, Base()[mid], pLessContext ) )
 		{
 			stop = mid - 1;
 		}
 		else
 		{
 			// found a match - but we want the first one - keep looking
-			if( start == mid )
+			if ( start == mid )
 				return mid;
 			stop = mid;
 		}
@@ -471,16 +467,16 @@ inline int CUtlVector<T, A>::SortedFindFirst( const T &search, bool( __cdecl *pf
 // This takes a range in the vector to search, end is inclusive (Count() - 1)
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline int CUtlVector<T, A>::SortedFindLessOrEqual( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2, void *pCtx), void *pLessContext, int start, int stop ) const
+inline int CUtlVector<T, A>::SortedFindLessOrEqual( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2, void *pCtx ), void *pLessContext, int start, int stop ) const
 {
-	while( start <= stop )
+	while (start <= stop)
 	{
 		int mid = (start + stop) >> 1;
-		if( pfnLessFunc( Base()[mid], search, pLessContext ) )
+		if ( pfnLessFunc( Base()[mid], search, pLessContext ) )
 		{
 			start = mid + 1;
 		}
-		else if( pfnLessFunc( search, Base()[mid], pLessContext ) )
+		else if ( pfnLessFunc( search, Base()[mid], pLessContext ) )
 		{
 			stop = mid - 1;
 		}
@@ -514,18 +510,18 @@ inline int CUtlVector<T, A>::SortedFindLessOrEqual( const T &search, bool( __cde
 // Searches the entire vector
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline int CUtlVector<T, A>::SortedFindLessOrEqual( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2, void *pCtx), void *pLessContext ) const
+inline int CUtlVector<T, A>::SortedFindLessOrEqual( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2, void *pCtx ), void *pLessContext ) const
 {
 	return SortedFindLessOrEqual( search, pfnLessFunc, pLessContext, 0, Count() - 1 );
 }
 
 template< typename T, class A >
-inline int CUtlVector<T, A>::SortedInsert( const T &src, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2, void *pCtx), void *pLessContext )
+inline int CUtlVector<T, A>::SortedInsert( const T& src, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2, void *pCtx ), void *pLessContext )
 {
 	int pos = SortedFindLessOrEqual( src, pfnLessFunc, pLessContext ) + 1;
 	GrowVector();
-	ShiftElementsRight( pos );
-	CopyConstruct<T>( &Element( pos ), src );
+	ShiftElementsRight(pos);
+	CopyConstruct<T>( &Element(pos), src );
 	return pos;
 }
 
@@ -533,16 +529,16 @@ inline int CUtlVector<T, A>::SortedInsert( const T &src, bool( __cdecl *pfnLessF
 // sorted find, with no context pointer
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline int CUtlVector<T, A>::SortedFindLessOrEqual( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2), int start, int stop ) const
+inline int CUtlVector<T, A>::SortedFindLessOrEqual( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2 ), int start, int stop ) const
 {
-	while( start <= stop )
+	while (start <= stop)
 	{
 		int mid = (start + stop) >> 1;
-		if( pfnLessFunc( Base()[mid], search ) )
+		if ( pfnLessFunc( Base()[mid], search ) )
 		{
 			start = mid + 1;
 		}
-		else if( pfnLessFunc( search, Base()[mid] ) )
+		else if ( pfnLessFunc( search, Base()[mid] ) )
 		{
 			stop = mid - 1;
 		}
@@ -573,19 +569,19 @@ inline int CUtlVector<T, A>::SortedFindLessOrEqual( const T &search, bool( __cde
 // sorted find, with no context pointer
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline int CUtlVector<T, A>::SortedFindLessOrEqual( const T &search, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2) ) const
+inline int CUtlVector<T, A>::SortedFindLessOrEqual( const T& search, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2 ) ) const
 {
 	return SortedFindLessOrEqual( search, pfnLessFunc, 0, Count() - 1 );
 }
 
 
 template< typename T, class A >
-inline int CUtlVector<T, A>::SortedInsert( const T &src, bool( __cdecl *pfnLessFunc )(const T &src1, const T &src2) )
+inline int CUtlVector<T, A>::SortedInsert( const T& src, bool (__cdecl *pfnLessFunc)( const T& src1, const T& src2 ) )
 {
 	int pos = SortedFindLessOrEqual( src, pfnLessFunc ) + 1;
 	GrowVector();
-	ShiftElementsRight( pos );
-	CopyConstruct<T>( &Element( pos ), src );
+	ShiftElementsRight(pos);
+	CopyConstruct<T>( &Element(pos), src );
 	return pos;
 }
 
@@ -594,9 +590,9 @@ inline int CUtlVector<T, A>::SortedInsert( const T &src, bool( __cdecl *pfnLessF
 // Sorts the vector
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline void CUtlVector<T, A>::Sort( int( __cdecl *pfnCompare )(const T *, const T *) )
+inline void CUtlVector<T, A>::Sort( int (__cdecl *pfnCompare)(const T *, const T *) )
 {
-	if( Count() == 0 )
+	if( Count( ) == 0 )
 		return; // no-op
 
 	qsort( &Head(), Count(), sizeof( T ), (int(*)(const void *, const void *))pfnCompare );
@@ -608,7 +604,7 @@ inline void CUtlVector<T, A>::Sort( int( __cdecl *pfnCompare )(const T *, const 
 template< typename T, class A >
 inline void CUtlVector<T, A>::EnsureCapacity( int num )
 {
-	m_Memory.EnsureCapacity( num );
+	m_Memory.EnsureCapacity(num);
 }
 
 
@@ -618,7 +614,7 @@ inline void CUtlVector<T, A>::EnsureCapacity( int num )
 template< typename T, class A >
 inline void CUtlVector<T, A>::EnsureCount( int num )
 {
-	if( Count() < num )
+	if (Count() < num)
 		AddMultipleToTail( num - Count() );
 }
 
@@ -629,23 +625,23 @@ inline void CUtlVector<T, A>::EnsureCount( int num )
 template< typename T, class A >
 inline void CUtlVector<T, A>::ShiftElementsRight( int elem, int num )
 {
-	DbgAssert( IsValidIndex( elem ) || (m_Size == 0) || (num == 0) );
+	DbgAssert( IsValidIndex(elem) || ( m_Size == 0 ) || ( num == 0 ));
 	int numToMove = m_Size - elem - num;
-	if( (numToMove > 0) && (num > 0) )
-		memmove( (void *)&Element( elem + num ), (void *)&Element( elem ), numToMove * sizeof( T ) );
+	if ((numToMove > 0) && (num > 0))
+		memmove( (void*)&Element(elem+num), (void *)&Element(elem), numToMove * sizeof(T) );
 }
 
 template< typename T, class A >
 inline void CUtlVector<T, A>::ShiftElementsLeft( int elem, int num )
 {
-	DbgAssert( IsValidIndex( elem ) || (m_Size == 0) || (num == 0) );
+	DbgAssert( IsValidIndex(elem) || ( m_Size == 0 ) || ( num == 0 ));
 	int numToMove = m_Size - elem - num;
-	if( (numToMove > 0) && (num > 0) )
+	if ((numToMove > 0) && (num > 0))
 	{
-		memmove( (void *)&Element( elem ), (void *)&Element( elem + num ), numToMove * sizeof( T ) );
+		memmove( (void*)&Element(elem), (void*)&Element(elem+num), numToMove * sizeof(T) );
 
 #ifdef _DEBUG
-		memset( (void *)&Element( m_Size - num ), 0xDD, num * sizeof( T ) );
+		memset( (void*)&Element(m_Size-num), 0xDD, num * sizeof(T) );
 #endif
 	}
 }
@@ -657,7 +653,7 @@ inline void CUtlVector<T, A>::ShiftElementsLeft( int elem, int num )
 template< typename T, class A >
 inline int CUtlVector<T, A>::AddToHead()
 {
-	return InsertBefore( 0 );
+	return InsertBefore(0);
 }
 
 template< typename T, class A >
@@ -682,11 +678,11 @@ template< typename T, class A >
 inline int CUtlVector<T, A>::InsertBefore( int elem )
 {
 	// Can insert at the end
-	Assert( (elem == Count()) || IsValidIndex( elem ) );
+	Assert( (elem == Count()) || IsValidIndex(elem) );
 
 	GrowVector();
-	ShiftElementsRight( elem );
-	Construct( &Element( elem ) );
+	ShiftElementsRight(elem);
+	Construct( &Element(elem) );
 	return elem;
 }
 
@@ -695,35 +691,35 @@ inline int CUtlVector<T, A>::InsertBefore( int elem )
 // Adds an element, uses copy constructor
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline int CUtlVector<T, A>::AddToHead( const T &src )
+inline int CUtlVector<T, A>::AddToHead( const T& src )
 {
 	return InsertBefore( 0, src );
 }
 
 template< typename T, class A >
-inline int CUtlVector<T, A>::AddToTail( const T &src )
+inline int CUtlVector<T, A>::AddToTail( const T& src )
 {
 	return InsertBefore( m_Size, src );
 }
 
 template< typename T, class A >
-inline int CUtlVector<T, A>::InsertAfter( int elem, const T &src )
+inline int CUtlVector<T, A>::InsertAfter( int elem, const T& src )
 {
 	return InsertBefore( elem + 1, src );
 }
 
 template< typename T, class A >
-inline int CUtlVector<T, A>::InsertBefore( int elem, const T &src )
+inline int CUtlVector<T, A>::InsertBefore( int elem, const T& src )
 {
 	// Can't insert something that's in the list... reallocation may hose us
-	Assert( (&src < Base()) || (&src >= (Base() + Count())) );
+	Assert( (&src < Base()) || (&src >= (Base() + Count()) ) );
 
 	// Can insert at the end
-	Assert( (elem == Count()) || IsValidIndex( elem ) );
+	Assert( (elem == Count()) || IsValidIndex(elem) );
 
 	GrowVector();
-	ShiftElementsRight( elem );
-	CopyConstruct( &Element( elem ), src );
+	ShiftElementsRight(elem);
+	CopyConstruct( &Element(elem), src );
 	return elem;
 }
 
@@ -740,7 +736,7 @@ template< typename T, class A >
 inline int CUtlVector<T, A>::AddMultipleToTail( int num, const T *pToCopy )
 {
 	// Can't insert something that's in the list... reallocation may hose us
-	Assert( !pToCopy || (pToCopy + num <= Base()) || (pToCopy >= (Base() + Count())) );
+	Assert( !pToCopy || (pToCopy + num <= Base()) || (pToCopy >= (Base() + Count()) ) );
 
 	return InsertMultipleBefore( m_Size, num, pToCopy );
 }
@@ -754,20 +750,20 @@ inline int CUtlVector<T, A>::InsertMultipleAfter( int elem, int num, const T *pT
 template< typename T, class A >
 inline void CUtlVector<T, A>::SetCount( int count )
 {
-	if( count > m_Size )
+	if ( count > m_Size )
 	{
 		int i = m_Size;
 		GrowVector( count - m_Size );
-		for( ; i < m_Size; ++i )
+		for ( ; i < m_Size; ++i )
 		{
 			Construct( m_Memory.Base() + i );
 		}
 	}
-	else if( count >= 0 )
+	else if ( count >= 0 )
 	{
 		int nToRemove = m_Size - count;
 		m_Size = count;
-		while( nToRemove-- )
+		while ( nToRemove-- )
 		{
 			Destruct( m_Memory.Base() + m_Size + nToRemove );
 		}
@@ -782,10 +778,10 @@ template< typename T, class A >
 inline void CUtlVector<T, A>::CopyArray( const T *pArray, int size )
 {
 	// Can't insert something that's in the list... reallocation may hose us
-	Assert( !pArray || (Base() >= (pArray + size)) || (pArray >= (Base() + Count())) );
+	Assert( !pArray || (Base() >= (pArray + size)) || (pArray >= (Base() + Count()) ) );
 
 	SetCount( size );
-	for( int i = 0; i < size; i++ )
+	for( int i=0; i < size; i++ )
 	{
 		m_Memory.Base()[i] = pArray[i];
 	}
@@ -811,21 +807,21 @@ inline int CUtlVector<T, A>::InsertMultipleBefore( int elem, int num, const T *p
 		return elem;
 
 	// Can insert at the end
-	Assert( (elem == Count()) || IsValidIndex( elem ) );
+	Assert( (elem == Count()) || IsValidIndex(elem) );
 
-	GrowVector( num );
-	ShiftElementsRight( elem, num );
+	GrowVector(num);
+	ShiftElementsRight(elem, num);
 
 	// Invoke default constructors
-	for( int i = 0; i < num; ++i )
-		Construct( &Element( elem + i ) );
+	for (int i = 0; i < num; ++i)
+		Construct( &Element(elem+i) );
 
 	// Copy stuff in?
-	if( pToInsert )
+	if ( pToInsert )
 	{
-		for( int i = 0; i < num; i++ )
+		for ( int i=0; i < num; i++ )
 		{
-			Element( elem + i ) = pToInsert[i];
+			Element( elem+i ) = pToInsert[i];
 		}
 	}
 
@@ -837,20 +833,20 @@ inline int CUtlVector<T, A>::InsertMultipleBefore( int elem, int num, const T *p
 // Finds an element (element needs operator== defined)
 //-----------------------------------------------------------------------------
 template< typename T, class A >
-inline int CUtlVector<T, A>::Find( const T &src ) const
+inline int CUtlVector<T, A>::Find( const T& src ) const
 {
-	for( int i = 0; i < Count(); ++i )
+	for ( int i = 0; i < Count(); ++i )
 	{
-		if( Base()[i] == src )
+		if (Base()[i] == src)
 			return i;
 	}
 	return InvalidIndex();
 }
 
 template< typename T, class A >
-inline bool CUtlVector<T, A>::HasElement( const T &src ) const
+inline bool CUtlVector<T, A>::HasElement( const T& src ) const
 {
-	return (Find( src ) != InvalidIndex());
+	return ( Find(src) != InvalidIndex() );
 }
 
 
@@ -860,16 +856,16 @@ inline bool CUtlVector<T, A>::HasElement( const T &src ) const
 template< typename T, class A >
 inline void CUtlVector<T, A>::FastRemove( int elem )
 {
-	Assert( IsValidIndex( elem ) );
+	Assert( IsValidIndex(elem) );
 
 	Destruct( &Base()[elem] );
-	if( m_Size > 0 )
+	if (m_Size > 0)
 	{
-		if( elem != m_Size - 1 )
+		if ( elem != m_Size - 1 )
 		{
 			// explicitly cast the first + second param here to void * to stop the compiler
 			// noticing that we are memsetting the this pointer for non-trivial classes
-			memcpy( (void *)&Base()[elem], (void *)&Base()[m_Size - 1], sizeof( T ) );
+			memcpy( (void *)&Base()[elem], (void *)&Base()[m_Size-1], sizeof(T) );
 		}
 		--m_Size;
 	}
@@ -878,16 +874,16 @@ inline void CUtlVector<T, A>::FastRemove( int elem )
 template< typename T, class A >
 inline void CUtlVector<T, A>::Remove( int elem )
 {
-	Destruct( &Element( elem ) );
-	ShiftElementsLeft( elem );
+	Destruct( &Element(elem) );
+	ShiftElementsLeft(elem);
 	--m_Size;
 }
 
 template< typename T, class A >
-inline bool CUtlVector<T, A>::FindAndRemove( const T &src )
+inline bool CUtlVector<T, A>::FindAndRemove( const T& src )
 {
 	int elem = Find( src );
-	if( elem != InvalidIndex() )
+	if ( elem != InvalidIndex() )
 	{
 		Remove( elem );
 		return true;
@@ -896,10 +892,10 @@ inline bool CUtlVector<T, A>::FindAndRemove( const T &src )
 }
 
 template< typename T, class A >
-inline bool CUtlVector<T, A>::FindAndFastRemove( const T &src )
+inline bool CUtlVector<T, A>::FindAndFastRemove( const T& src )
 {
 	int elem = Find( src );
-	if( elem != InvalidIndex() )
+	if ( elem != InvalidIndex() )
 	{
 		FastRemove( elem );
 		return true;
@@ -923,10 +919,10 @@ void CUtlVector<T, A>::RemoveMultiple( int elem, int num )
 #pragma GCC diagnostic pop
 #endif
 
-	for( int i = elem + num; --i >= elem; )
-		Destruct( &Base()[i] );
+	for (int i = elem + num; --i >= elem; )
+		Destruct(&Base()[i]);
 
-	ShiftElementsLeft( elem, num );
+	ShiftElementsLeft(elem, num);
 	m_Size -= num;
 }
 
@@ -934,10 +930,10 @@ template< typename T, class A >
 inline void CUtlVector<T, A>::RemoveMultipleFromTail( int num )
 {
 	int nToRemove = Min( m_Size, num );
-	if( nToRemove > 0 )
+	if ( nToRemove > 0 )
 	{
 		m_Size -= nToRemove;
-		while( nToRemove-- )
+		while ( nToRemove-- )
 		{
 			Destruct( m_Memory.Base() + m_Size + nToRemove );
 		}
@@ -951,7 +947,7 @@ inline void CUtlVector<T, A>::RemoveMultipleFromTail( int num )
 template< typename T, class A >
 inline void CUtlVector<T, A>::RemoveAll()
 {
-	for( int i = m_Size; --i >= 0; )
+	for (int i = m_Size; --i >= 0; )
 	{
 		Destruct( m_Memory.Base() + i );
 	}
@@ -976,9 +972,9 @@ inline void CUtlVector<T, A>::Purge()
 template< typename T, class A >
 inline void CUtlVector<T, A>::PurgeAndDeleteElements()
 {
-	for( int i = 0; i < m_Size; i++ )
+	for( int i=0; i < m_Size; i++ )
 	{
-		delete Element( i );
+		delete Element(i);
 	}
 	Purge();
 }
@@ -986,9 +982,9 @@ inline void CUtlVector<T, A>::PurgeAndDeleteElements()
 template< typename T, class A >
 inline void CUtlVector<T, A>::PurgeAndDeleteElementsArray()
 {
-	for( int i = 0; i < m_Size; i++ )
+	for( int i=0; i < m_Size; i++ )
 	{
-		delete[] Element( i );
+		delete[] Element(i);
 	}
 	Purge();
 }
@@ -996,13 +992,13 @@ inline void CUtlVector<T, A>::PurgeAndDeleteElementsArray()
 template< typename T, class A >
 inline void CUtlVector<T, A>::Compact()
 {
-	m_Memory.Purge( m_Size );
+	m_Memory.Purge(m_Size);
 }
 
 
 // easy string list class with dynamically allocated strings. For use with V_SplitString, etc.
 // Frees the dynamic strings in destructor.
-class CUtlStringList : public CUtlVector< char * >
+class CUtlStringList : public CUtlVector< char* >
 {
 public:
 	~CUtlStringList( void )
@@ -1012,14 +1008,14 @@ public:
 
 	void CopyAndAddToTail( char const *pString )			// clone the string and add to the end
 	{
-		int len = 1 + static_cast<int>(strlen( pString ));
+		int len = 1 + static_cast<int>( strlen( pString ) );
 		char *pNewStr = new char[len];
 		V_strncpy( pNewStr, pString, len );
 		int idx = AddToTail( pNewStr );
 		(void)(idx);
 	}
 
-	static int __cdecl SortFunc( char *const *sz1, char *const *sz2 )
+	static int __cdecl SortFunc( char * const * sz1, char * const * sz2 )
 	{
 		return strcmp( *sz1, *sz2 );
 	}

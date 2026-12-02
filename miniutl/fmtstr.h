@@ -12,7 +12,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <cinttypes>
-#include <math.h>
+#include <cmath>
 #include "strtools.h"
 
 #if defined( _WIN32 )
@@ -74,35 +74,27 @@ public:
 #define NUMSTR_FAST_DIGIT( digit )					{ m_nLength = 1; m_szBuf[0] = '0' + ( digit ); m_szBuf[1] = 0; return m_szBuf; }
 #define NUMSTR_CHECK_FAST( val, utype )				if ( (utype)val < 10 ) NUMSTR_FAST_DIGIT( (utype)val )
 
-	inline const char *SetBool( bool b )          { NUMSTR_FAST_DIGIT( b & 1 ); }
-	inline const char *SetInt8( int8_t n8 )       { NUMSTR_CHECK_FAST( n8, uint8_t )  m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi32, n8 ); return m_szBuf; }
-	inline const char *SetUint8( uint8_t un8 )    { NUMSTR_CHECK_FAST( un8, uint8_t )  m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi32, un8 ); return m_szBuf; }
-	inline const char *SetInt16( int16_t n16 )    { NUMSTR_CHECK_FAST( n16, uint16_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi32, n16 ); return m_szBuf; }
-	inline const char *SetUint16( uint16_t un16 ) { NUMSTR_CHECK_FAST( un16, uint16_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi32, un16 ); return m_szBuf; }
-	inline const char *SetInt32( int32_t n32 )    { NUMSTR_CHECK_FAST( n32, uint32_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi32, n32 ); return m_szBuf; }
-	inline const char *SetUint32( uint32_t un32 ) { NUMSTR_CHECK_FAST( un32, uint32_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIu32, un32 ); return m_szBuf; }
-	inline const char *SetInt64( int64_t n64 )    { NUMSTR_CHECK_FAST( n64, uint64_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi64, n64 ); return m_szBuf; }
-	inline const char *SetUint64( uint64_t un64 ) { NUMSTR_CHECK_FAST( un64, uint64_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIu64, un64 ); return m_szBuf; }
-	inline const char *SetHexUint64( uint64_t un64 ) { m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIx64, un64 ); return m_szBuf; }
+	inline const char* SetBool( bool b )          { NUMSTR_FAST_DIGIT( b & 1 ); }
+	inline const char* SetInt8( int8_t n8 )       { NUMSTR_CHECK_FAST( n8,   uint8_t )  m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi32, n8 ); return m_szBuf; }
+	inline const char* SetUint8( uint8_t un8 )    { NUMSTR_CHECK_FAST( un8,  uint8_t )  m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi32, un8 ); return m_szBuf; }
+	inline const char* SetInt16( int16_t n16 )    { NUMSTR_CHECK_FAST( n16,  uint16_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi32, n16 ); return m_szBuf; }
+	inline const char* SetUint16( uint16_t un16 ) { NUMSTR_CHECK_FAST( un16, uint16_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi32, un16 ); return m_szBuf; }
+	inline const char* SetInt32( int32_t n32 )    { NUMSTR_CHECK_FAST( n32,  uint32_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi32, n32 ); return m_szBuf; }
+	inline const char* SetUint32( uint32_t un32 ) { NUMSTR_CHECK_FAST( un32, uint32_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIu32, un32 ); return m_szBuf; }
+	inline const char* SetInt64( int64_t n64 )    { NUMSTR_CHECK_FAST( n64,  uint64_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIi64, n64 ); return m_szBuf; }
+	inline const char* SetUint64( uint64_t un64 ) { NUMSTR_CHECK_FAST( un64, uint64_t ) m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIu64, un64 ); return m_szBuf; }
+	inline const char* SetHexUint64( uint64_t un64 ) { m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%" PRIx64, un64 ); return m_szBuf; }
 
-	inline const char *SetDouble( double f )
+	inline const char* SetDouble( double f )
 	{
-#ifndef _MSC_VER
-		if( f == 0.0 && !signbit( f ) )
-			NUMSTR_FAST_DIGIT( 0 );
-#endif
-		if( f == 1.0 )
+		if ( f == 1.0 )
 			NUMSTR_FAST_DIGIT( 1 );
 		m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%.18g", f );
 		return m_szBuf;
 	}
-	inline const char *SetFloat( float f )
+	inline const char* SetFloat( float f )
 	{
-#ifndef _MSC_VER
-		if( f == 0.0f && !signbit( f ) )
-			NUMSTR_FAST_DIGIT( 0 );
-#endif
-		if( f == 1.0f )
+		if ( f == 1.0f )
 			NUMSTR_FAST_DIGIT( 1 );
 		m_nLength = V_snprintf( m_szBuf, sizeof( m_szBuf ), "%.18g", f );
 		return m_szBuf;
@@ -114,17 +106,17 @@ public:
 
 	operator const char *() const { return m_szBuf; }
 	char *Access() { return m_szBuf; }
-	const char *String() const { return m_szBuf; }
+	const char* String() const { return m_szBuf; }
 	int Length() const { return m_nLength; }
 
 	void AddQuotes()
 	{
-		Assert( m_nLength + 2 <= V_ARRAYSIZE( m_szBuf ) );
-		memmove( m_szBuf + 1, m_szBuf, m_nLength );
+		Assert( m_nLength + 2 <= V_ARRAYSIZE(m_szBuf) );
+		memmove( m_szBuf+1, m_szBuf, m_nLength );
 		m_szBuf[0] = '"';
-		m_szBuf[m_nLength + 1] = '"';
-		m_nLength += 2;
-		m_szBuf[m_nLength] = 0;
+		m_szBuf[m_nLength+1] = '"';
+		m_nLength+=2;
+		m_szBuf[m_nLength]=0;
 	}
 
 protected:

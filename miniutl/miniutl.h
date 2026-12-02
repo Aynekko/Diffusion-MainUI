@@ -13,120 +13,103 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
+#include <stdint.h>
 
 #if defined(_MSC_VER)
-#define FMTFUNCTION( x, y )
+	#define FMTFUNCTION( x, y )
 #else
-#if defined(__GNUC__)
-#ifdef __MINGW__
-#define FMTFUNCTION( fmtargnumber, firstvarargnumber ) __attribute__ (( format( __MINGW_PRINTF_FORMAT, fmtargnumber, firstvarargnumber )))
-#else
-#define FMTFUNCTION( fmtargnumber, firstvarargnumber ) __attribute__ (( format( __printf__, fmtargnumber, firstvarargnumber )))
-#endif
-#define GCC_VERSION (__GNUC__ * 10000 + __GNUC_MINOR__ * 100 + __GNUC_PATCHLEVEL__)
-#else
-#define PRINTF_FORMAT_STRING
-#define FMTFUNCTION( x, y )
-#endif
-#define _vsnprintf vsnprintf
-#ifndef __cdecl
-#define __cdecl
-#endif
+	#if defined(__GNUC__)
+		#ifdef __MINGW__
+			#define FMTFUNCTION( fmtargnumber, firstvarargnumber ) __attribute__ (( format( __MINGW_PRINTF_FORMAT, fmtargnumber, firstvarargnumber )))
+		#else
+			#define FMTFUNCTION( fmtargnumber, firstvarargnumber ) __attribute__ (( format( __printf__, fmtargnumber, firstvarargnumber )))
+		#endif
+		#define GCC_VERSION (__GNUC__ * 10000 + __GNUC_MINOR__ * 100 + __GNUC_PATCHLEVEL__)
+	#else
+		#define PRINTF_FORMAT_STRING
+		#define FMTFUNCTION( x, y )
+	#endif
+	#define _vsnprintf vsnprintf
+	#ifndef __cdecl
+	#define __cdecl
+	#endif
 #endif
 
 #if _MSC_VER >= 1600 && defined(_PREFAST_)// VS 2010 and above.
 	// Tag all printf-style format strings with this (consumed by MSVC).
-#define PRINTF_FORMAT_STRING _Printf_format_string_
-#define SCANF_FORMAT_STRING _Scanf_format_string_impl_
+	#define PRINTF_FORMAT_STRING _Printf_format_string_
+	#define SCANF_FORMAT_STRING _Scanf_format_string_impl_
 
-// Various macros for specifying the capacity of the buffer pointed
-// to by a function parameter. Variations include in/out/inout,
-// CAP (elements) versus BYTECAP (bytes), and null termination or
-// not (_Z).
-#define IN_Z _In_z_
-#define IN_CAP(x) _In_count_(x)
-#define IN_BYTECAP(x) _In_bytecount_(x)
-#define OUT_Z_CAP(x) _Out_z_cap_(x)
-#define OUT_CAP(x) _Out_cap_(x)
-#define OUT_BYTECAP(x) _Out_bytecap_(x)
-#define OUT_Z_BYTECAP(x) _Out_z_bytecap_(x)
-#define INOUT_BYTECAP(x) _Inout_bytecap_(x)
-#define INOUT_Z_CAP(x) _Inout_z_cap_(x)
-#define INOUT_Z_BYTECAP(x) _Inout_z_bytecap_(x)
-// These macros are use for annotating array reference parameters, typically used in functions
-// such as V_strcpy_safe. Because they are array references the capacity is already known.
-#if _MSC_VER >= 1700
-#define IN_Z_ARRAY _Pre_z_
-#define OUT_Z_ARRAY _Post_z_
-#define INOUT_Z_ARRAY _Prepost_z_
+	// Various macros for specifying the capacity of the buffer pointed
+	// to by a function parameter. Variations include in/out/inout,
+	// CAP (elements) versus BYTECAP (bytes), and null termination or
+	// not (_Z).
+	#define IN_Z _In_z_
+	#define IN_CAP(x) _In_count_(x)
+	#define IN_BYTECAP(x) _In_bytecount_(x)
+	#define OUT_Z_CAP(x) _Out_z_cap_(x)
+	#define OUT_CAP(x) _Out_cap_(x)
+	#define OUT_BYTECAP(x) _Out_bytecap_(x)
+	#define OUT_Z_BYTECAP(x) _Out_z_bytecap_(x)
+	#define INOUT_BYTECAP(x) _Inout_bytecap_(x)
+	#define INOUT_Z_CAP(x) _Inout_z_cap_(x)
+	#define INOUT_Z_BYTECAP(x) _Inout_z_bytecap_(x)
+	// These macros are use for annotating array reference parameters, typically used in functions
+	// such as V_strcpy_safe. Because they are array references the capacity is already known.
+	#if _MSC_VER >= 1700
+		#define IN_Z_ARRAY _Pre_z_
+		#define OUT_Z_ARRAY _Post_z_
+		#define INOUT_Z_ARRAY _Prepost_z_
+	#else
+		#define IN_Z_ARRAY _Deref_pre_z_
+		#define OUT_Z_ARRAY _Deref_post_z_
+		#define INOUT_Z_ARRAY _Deref_prepost_z_
+	#endif // _MSC_VER >= 1700
 #else
-#define IN_Z_ARRAY _Deref_pre_z_
-#define OUT_Z_ARRAY _Deref_post_z_
-#define INOUT_Z_ARRAY _Deref_prepost_z_
-#endif // _MSC_VER >= 1700
-#else
-#define PRINTF_FORMAT_STRING
-#define SCANF_FORMAT_STRING
-#define IN_Z
-#define IN_CAP(x)
-#define IN_BYTECAP(x)
-#define OUT_Z_CAP(x)
-#define OUT_CAP(x)
-#define OUT_BYTECAP(x)
-#define OUT_Z_BYTECAP(x)
-#define INOUT_BYTECAP(x)
-#define INOUT_Z_CAP(x)
-#define INOUT_Z_BYTECAP(x)
-#define OUT_Z_ARRAY
-#define INOUT_Z_ARRAY
+	#define PRINTF_FORMAT_STRING
+	#define SCANF_FORMAT_STRING
+	#define IN_Z
+	#define IN_CAP(x)
+	#define IN_BYTECAP(x)
+	#define OUT_Z_CAP(x)
+	#define OUT_CAP(x)
+	#define OUT_BYTECAP(x)
+	#define OUT_Z_BYTECAP(x)
+	#define INOUT_BYTECAP(x)
+	#define INOUT_Z_CAP(x)
+	#define INOUT_Z_BYTECAP(x)
+	#define OUT_Z_ARRAY
+	#define INOUT_Z_ARRAY
 #endif
 
 #include "strtools.h"
 
 #ifdef MY_COMPILER_SUCKS
-#define COMPILE_TIME_ASSERT( pred ) typedef int UNIQUE_ID[ (pred) ? 1 : -1]
+	#define COMPILE_TIME_ASSERT( pred ) typedef int UNIQUE_ID[ (pred) ? 1 : -1]
 #else
-#define COMPILE_TIME_ASSERT( pred ) static_assert( pred, "Compile time assert constraint is not true: " #pred )
+	#define COMPILE_TIME_ASSERT( pred ) static_assert( pred, "Compile time assert constraint is not true: " #pred )
 #endif
 
 #define Assert( x ) assert( x )
 #define DbgAssert( x ) assert( x ) // a1ba: this should raise under debugger only?
+#define AssertMsg( x, msg ) assert( x && msg )
 
 #ifndef NDEBUG
-inline void AssertMsg( int pred, const char *fmt, ... )
-{
-	char buf[1024];
-	va_list va;
-	va_start( va, fmt );
-	_vsnprintf( buf, sizeof( buf ), fmt, va );
-	va_end( va );
+#define AssertMsg1( x, msg, msg1 ) { \
+	if( !x ) fprintf( stderr, msg, msg1 ); \
+	assert( x && msg ); }
 
-	assert( pred && fmt );
-}
-
-#define AssertMsg1( x, msg, msg1 ) AssertMsg( x, msg, msg1 )
-#define DbgAssertMsg1( x, msg, msg1 ) AssertMsg( x, msg, msg1 )
-#define AssertMsg2( x, msg, msg1, msg2 ) AssertMsg( x, msg, msg1, msg2 )
-#define AssertEquals( _exp, _expectedValue ) AssertMsg2( (_exp) == (_expectedValue), "Expected %d but got %d!", (_expectedValue), (_exp) )
+#define DbgAssertMsg1( x, msg, msg1 ) AssertMsg1( x, msg, msg1 )
 #else
-#define AssertMsg( x, msg ) ( x )
 #define AssertMsg1( x, msg, msg1 ) ( x )
 #define DbgAssertMsg1( x, msg, msg1 ) ( x )
-#define AssertMsg2( x, msg, msg1, msg2 ) ( x )
-#define AssertEquals( x, y ) ( x )
 #endif
-
-#define VerifyEquals( x, y ) AssertEquals( x, y )
 
 #define PvAlloc   malloc
 #define PvRealloc realloc
 #define FreePv    free
 
-#ifndef _WIN32
-#define PlatformSecureZeroMemory( ptr, len ) memset( ptr, 0, len )
-#else
-#define PlatformSecureZeroMemory( ptr, len ) SecureZeroMemory( ptr, len )
-#endif
+void PlatformSecureZeroMemory( void *ptr, size_t len );
 
 #define Msg       printf
 
@@ -141,7 +124,7 @@ inline void Error( const char *msg )
 // This is the preferred Min operator. Using the MIN macro can lead to unexpected
 // side-effects or more expensive code.
 template< class T >
-static inline T const &Min( T const &val1, T const &val2 )
+static inline T const & Min( T const &val1, T const &val2 )
 {
 	return val1 < val2 ? val1 : val2;
 }
@@ -149,40 +132,12 @@ static inline T const &Min( T const &val1, T const &val2 )
 // This is the preferred Max operator. Using the MAX macro can lead to unexpected
 // side-effects or more expensive code.
 template< class T >
-static inline T const &Max( T const &val1, T const &val2 )
+static inline T const & Max( T const &val1, T const &val2 )
 {
 	return val1 > val2 ? val1 : val2;
 }
 
 #define V_ARRAYSIZE( arr ) ( sizeof((arr)) / sizeof((arr)[0]) )
-
-#if _MSC_VER == 1200
-// msvc6 only targets win32
-typedef char int8;
-typedef unsigned char uint8;
-
-typedef short int16;
-typedef unsigned short uint16;
-
-typedef int int32;
-typedef unsigned int uint32;
-
-typedef __int64 int64;
-typedef unsigned __int64 uint64;
-#else
-#include <stdint.h>
-typedef int8_t int8;
-typedef uint8_t uint8;
-
-typedef int16_t int16;
-typedef uint16_t uint16;
-
-typedef int32_t int32;
-typedef uint32_t uint32;
-
-typedef int64_t int64;
-typedef uint64_t uint64;
-#endif
 
 typedef unsigned int uint;
 
@@ -192,20 +147,30 @@ typedef unsigned int uint;
 #include <new>
 #endif
 
+// Placement new, using "default initialization".
+// THIS DOES NOT INITIALIZE PODS!
 template <class T>
-inline void Construct( T *pMemory )
+inline void Construct( T* pMemory )
 {
-	::new(pMemory) T;
+	::new( pMemory ) T;
+}
+
+// Placement new, using "value initialization".
+// This will zero-initialize PODs
+template <class T>
+inline T* ValueInitializeConstruct( T* pMemory )
+{
+	return ::new( pMemory ) T{};
 }
 
 template <class T>
-inline void CopyConstruct( T *pMemory, T const &src )
+inline void CopyConstruct( T* pMemory, T const& src )
 {
-	::new(pMemory) T( src );
+	::new( pMemory ) T(src);
 }
 
 template <class T>
-inline void Destruct( T *pMemory )
+inline void Destruct( T* pMemory )
 {
 	pMemory->~T();
 }
@@ -227,13 +192,13 @@ namespace basetypes
 	template <class T>
 	inline T RoundDownToMultipleOf( T n, T m )
 	{
-		return n - (IsPowerOf2( m ) ? ModPowerOf2( n, m ) : (n % m));
+		return n - (IsPowerOf2( m ) ? ModPowerOf2( n, m ) : (n%m));
 	}
 
 	template <class T>
 	inline T RoundUpToMultipleOf( T n, T m )
 	{
-		if( !n )
+		if ( !n )
 		{
 			return m;
 		}

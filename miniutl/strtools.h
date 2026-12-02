@@ -5,18 +5,13 @@
 //
 //========================================================================//
 
+#pragma once
 #ifndef VSTDLIB_STRTOOLS_H
 #define VSTDLIB_STRTOOLS_H
-#pragma once
 
 #include <ctype.h>
 #include <string.h>
-
-#ifdef __MINGW32__
-	// for __MINGW_PRINTF_FORMAT
-	#include <stdio.h>
-#endif
-
+#include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
 #include <stdarg.h>
@@ -40,6 +35,8 @@ const char* V_strnchr( const char* pStr, char c, int n );
 const char* V_stristr( const char* pStr, const char* pSearch );
 const char* V_strnistr( const char* pStr, const char* pSearch, int n );
 inline int V_stricmp( const char *s1, const char *s2 ) { return V_strnicmp( s1, s2, INT_MAX ); }
+char* V_strlower_fast( char *start );
+char* V_strupper_fast( char *start );
 
 void V_strncpy( OUT_Z_CAP(maxLen) char *pDest, const char *pSrc, size_t maxLen );
 int V_vsnprintf( OUT_Z_CAP(maxLen) char *pDest, int maxLen, const char *pFormat, va_list params );
@@ -49,12 +46,15 @@ int V_snprintf( OUT_Z_CAP(destLen) char *pDest, size_t destLen, PRINTF_FORMAT_ST
 #define COPY_ALL_CHARACTERS -1
 char *V_strncat(INOUT_Z_CAP(destBufferSize) char *, const char *, size_t destBufferSize, int max_chars_to_copy=COPY_ALL_CHARACTERS );
 
+// Return true if the string is "empty": Either null, or an empty string
+inline bool V_isempty( const char* pszString ) { return !pszString || !pszString[0]; }
+
 // is* helpers
 inline bool V_isspace(char c) { return isspace((unsigned char)c) != 0; }
 
 // Split the specified string on the specified separator.
 // Returns a list of strings separated by pSeparator.
-// You are responsible for freeing the contents of outStrings (call outStrings.PurgeAndDeleteElements).
+// You are responsible for freeing the contents of outStrings (call outStrings.PurgeAndDeleteElementsArray).
 void V_SplitString( const char *pString, const char *pSeparator, CUtlVector<char*, CUtlMemory<char*> > &outStrings, bool bIncludeEmptyStrings = false );
 
 // Strips trailing *ASCII* whitespace characters.  (Any

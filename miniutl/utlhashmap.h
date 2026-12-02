@@ -5,12 +5,9 @@
 //
 //=============================================================================//
 
+#pragma once
 #ifndef UTLHASHMAP_H
 #define UTLHASHMAP_H
-
-#ifdef _WIN32
-#pragma once
-#endif
 
 #include "bitstring.h"
 #include "utlvector.h"
@@ -18,33 +15,6 @@
 
 #define FOR_EACH_HASHMAP( mapName, iteratorName ) \
 	for ( int iteratorName = 0; iteratorName < (mapName).MaxElement(); ++iteratorName ) if ( !(mapName).IsValidIndex( iteratorName ) ) continue; else
-
-template<typename T>
-struct EqualityFunctor
-{
-	bool operator()(const T &a, const T &b) const
-	{
-		return a == b;
-	}
-};
-
-template<>
-struct EqualityFunctor<char *>
-{
-	bool operator()(const char *a, const char *b) const
-	{
-		return !strcmp( a, b );
-	}
-};
-
-template<>
-struct EqualityFunctor<char const *>
-{
-	bool operator()(const char *a, const char *b) const
-	{
-		return !strcmp( a, b );
-	}
-};
 
 //-----------------------------------------------------------------------------
 //
@@ -268,7 +238,7 @@ inline int CUtlHashMap<K,T,L,H>::InsertUnconstructed( const KeyType_t &key, int 
 	IncrementalRehash();
 
 	// hash the item
-	uint32 hash = m_HashFunc( key );
+	uint32_t hash = m_HashFunc( key );
 
 	// migrate data forward, if necessary
 	int cBucketsToModAgainst = m_vecHashBuckets.Count() >> 1;
@@ -331,7 +301,7 @@ inline int CUtlHashMap<K,T,L,H>::FindOrInsert( const KeyType_t &key )
 	int iNodeInserted = InsertUnconstructed( key, &iNodeExisting, false /*no duplicates allowed*/ );
 	if ( iNodeInserted != InvalidIndex() )
 	{
-		Construct( &m_memNodes[ iNodeInserted ].m_elem );
+		ValueInitializeConstruct( &m_memNodes[ iNodeInserted ].m_elem );
 		return iNodeInserted;
 	}
 	return iNodeExisting;
@@ -365,7 +335,7 @@ inline int CUtlHashMap<K,T,L,H>::InsertOrReplace( const KeyType_t &key )
 	int iNodeInserted = InsertUnconstructed( key, &iNodeExisting, false /*no duplicates allowed*/ );
 	if ( iNodeInserted != InvalidIndex() )
 	{
-		Construct( &m_memNodes[ iNodeInserted ].m_elem );
+		ValueInitializeConstruct( &m_memNodes[ iNodeInserted ].m_elem );
 		return iNodeInserted;
 	}
 	return iNodeExisting;
@@ -486,7 +456,7 @@ inline void CUtlHashMap<K,T,L,H>::RehashNodesInBucket( int iBucketSrc )
 
 		// work out where the node should go
 		const KeyType_t &key = m_memNodes[iNode].m_key;
-		uint32 hash = m_HashFunc( key );
+		uint32_t hash = m_HashFunc( key );
 		int iBucketDest = basetypes::ModPowerOf2( hash, m_vecHashBuckets.Count() );
 
 		// if the hash bucket has changed, move it
@@ -515,7 +485,7 @@ inline int CUtlHashMap<K,T,L,H>::Find( const KeyType_t &key ) const
 		return InvalidIndex();
 
 	// hash the item
-	uint32 hash = m_HashFunc( key );
+	uint32_t hash = m_HashFunc( key );
 
 	// find the bucket
 	int cBucketsToModAgainst = m_vecHashBuckets.Count();
@@ -671,7 +641,7 @@ inline void CUtlHashMap<K,T,L,H>::RemoveAt( IndexType_t i )
 	}
 
 	// unfortunately, we have to re-hash to find which bucket we're in
-	uint32 hash = m_HashFunc( m_memNodes[i].m_key );
+	uint32_t hash = m_HashFunc( m_memNodes[i].m_key );
 	int cBucketsToModAgainst = m_vecHashBuckets.Count();
 	int iBucket = basetypes::ModPowerOf2( hash, cBucketsToModAgainst );
 	if ( RemoveNodeFromBucket( iBucket, i ) )

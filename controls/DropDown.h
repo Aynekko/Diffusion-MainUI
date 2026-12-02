@@ -41,6 +41,7 @@ public:
 
 	bool KeyDown( int key ) override;
 	bool KeyUp( int key ) override;
+	bool MouseMove( int x, int y ) override;
 	void VidInit() override;
 	void Draw() override;
 
@@ -83,10 +84,10 @@ public:
 
 	virtual void SetCvar() = 0;
 
-	CColor iSelectColor;
 	CColor iBackgroundColor;
 	CColor iFgTextColor;
 	CColor iBgTextColor;
+	CColor iBorderFocusedColor;
 
 	bool bDropUp;
 
@@ -107,6 +108,7 @@ protected:
 
 	int m_iState;
 	bool m_isOpen;
+	bool m_bKeyboardHighlight; // open list highlights the current value, not the item under the mouse cursor
 
 private:
 	int IsNewStateByMouseClick();
@@ -124,6 +126,11 @@ class CMenuDropDownStr : public CMenuDropDown
 public:
 	CMenuDropDownStr() : CMenuDropDown() {}
 	void UpdateEditable() override;
+
+	void LinkCvar( const char *name ) override
+	{
+		CMenuEditable::LinkCvar( name, CVAR_STRING );
+	}
 
 	void SetCvar() override
 	{
@@ -162,6 +169,11 @@ public:
 	CMenuDropDownInt() : CMenuDropDown() {}
 	void UpdateEditable() override;
 
+	void LinkCvar( const char *name ) override
+	{
+		CMenuEditable::LinkCvar( name, CVAR_VALUE );
+	}
+
 	void SetCvar() override
 	{
 		SetCvarValue( m_Values[m_iState] );
@@ -198,6 +210,11 @@ class CMenuDropDownFloat : public CMenuDropDown
 public:
 	CMenuDropDownFloat() : CMenuDropDown() {}
 	void UpdateEditable() override;
+
+	void LinkCvar( const char *name ) override
+	{
+		CMenuEditable::LinkCvar( name, CVAR_VALUE );
+	}
 
 	void SetCvar() override
 	{
