@@ -40,6 +40,42 @@ int CALLBACK FontEnumProc( const LOGFONTA *, const TEXTMETRICA *, DWORD, LPARAM 
 
 bool CWinAPIFont::Create( const char *name, int tall, int weight, int blur, float brighten, int outlineSize, int scanlineOffset, float scanlineScale, int flags )
 {
+	int charset = DEFAULT_CHARSET;
+	const char *language = EngFuncs::GetCvarString( "ui_language" );
+	static HANDLE hCustomFont = NULL;
+
+	if( language[0] && !strcmp( language, "japanese" ) )
+	{
+		if( !hCustomFont )
+		{
+			int len = 0;
+			byte *fontData = EngFuncs::COM_LoadFile( "fonts/NotoSansJP-Regular.ttf", &len );
+
+			if( fontData && len > 0 )
+			{
+				DWORD numFonts = 0;
+				hCustomFont = AddFontMemResourceEx( fontData, (DWORD)len, NULL, &numFonts );
+
+				EngFuncs::COM_FreeFile( fontData );
+
+				if( hCustomFont )
+					Con_Printf( "JP font loaded: (%u faces)\n", numFonts );
+				else
+					Con_Printf( "JP font loading failed\n" );
+			}
+			else
+			{
+				Con_Printf( "Failed to load fonts/NotoSansJP-Regular.ttf\n" );
+			}
+		}
+
+		if( hCustomFont )
+		{
+			name = "Noto Sans JP";
+			// charset = ...? it seems to work with default
+		}
+	}
+
 	Q_strncpy( m_szName, name, sizeof( m_szName )  );
 
 	m_iTall = tall + 6;
@@ -57,18 +93,24 @@ bool CWinAPIFont::Create( const char *name, int tall, int weight, int blur, floa
 	// create device context
 	m_hDC = ::CreateCompatibleDC( NULL );
 
-	int charset = DEFAULT_CHARSET;
-
-	// check exists or not
-	LOGFONTA font = { 0 };
-	font.lfCharSet = DEFAULT_CHARSET; //!!!
-	font.lfPitchAndFamily = 0;
-	Q_strncpy( font.lfFaceName, m_szName, sizeof( font.lfFaceName ) );
-	::EnumFontFamiliesExA( m_hDC, &font, &FontEnumProc, (LPARAM)this, 0 );
-	if( !m_bFound )
+	if( !hCustomFont )
 	{
-		Con_Printf( "Couldn't create windows font %s: no font found\n", name );
-		return false;
+		LOGFONTA font = { 0 };
+		font.lfCharSet = charset;
+		font.lfPitchAndFamily = 0;
+		Q_strncpy( font.lfFaceName, m_szName, sizeof( font.lfFaceName ) );
+		::EnumFontFamiliesExA( m_hDC, &font, &FontEnumProc, (LPARAM)this, 0 );
+
+		if( !m_bFound )
+		{
+			Con_Printf( "Couldn't create windows font %s: no font found\n", name );
+			return false;
+		}
+	}
+	else
+	{
+		// force success for custom font
+		m_bFound = true;
 	}
 
 	m_hFont = ::CreateFontA( m_iTall, 0, 0, 0, m_iWeight,
@@ -76,7 +118,7 @@ bool CWinAPIFont::Create( const char *name, int tall, int weight, int blur, floa
 		m_iFlags & FONT_UNDERLINE,
 		m_iFlags & FONT_STRIKEOUT,
 		charset, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-		PROOF_QUALITY, DEFAULT_PITCH | FF_DONTCARE, font.lfFaceName );
+		PROOF_QUALITY, DEFAULT_PITCH | FF_DONTCARE, m_szName );
 
 	if( !m_hFont )
 	{
