@@ -1,0 +1,1 @@
+Put btns_main.bmp into gfx/shell/
