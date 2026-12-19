@@ -37,8 +37,8 @@ private:
 public:
 	typedef CMenuFramework BaseClass;
 	CMenuOptions() : CMenuFramework("CMenuOptions") { }
-	void Show();
-	void Hide();
+	void Show( void ) override;
+	void Hide( void ) override;
 	void Think() override;
 	void GetConfig( void );
 	void SetCrosshairScale( void );

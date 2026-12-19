@@ -48,16 +48,16 @@ class CMenuKeysModel : public CMenuBaseModel
 public:
 	CMenuKeysModel( CMenuControls *parent ) : parent( parent ) { }
 
-	void Update();
-	void OnActivateEntry( int line );
-	void OnDeleteEntry( int line );
+	void Update( void ) override;
+	void OnActivateEntry( int line ) override;
+	void OnDeleteEntry( int line ) override;
 
-	int GetRows() const
+	int GetRows( void ) const override
 	{
 		return keys.Count();
 	}
 
-	int GetColumns() const
+	int GetColumns( void ) const override
 	{
 		return 3; // cmd, key1, key2
 	}
@@ -84,7 +84,7 @@ public:
 		return NULL;
 	}
 
-	bool IsCellTextWrapped( int line, int column )
+	bool IsCellTextWrapped( int line, int column ) override
 	{
 		return IsLineUsable( line );
 	}
@@ -239,10 +239,10 @@ void CMenuKeysModel::Update( void )
 		else
 		{
 			// key definition
-			int	keys[2];
+			int	iKeys[2];
 			CMenuKey key = { 0 };
 
-			CMenuControls::GetKeyBindings( token, keys );
+			CMenuControls::GetKeyBindings( token, iKeys );
 			Q_strncpy( key.bind, token, sizeof( key.bind ));
 
 			pfile = EngFuncs::COM_ParseFile( pfile, token, sizeof( token ));
@@ -254,9 +254,9 @@ void CMenuKeysModel::Update( void )
 			else
 				snprintf( key.name, sizeof( key.name ), "^6%s^7", token );
 
-			if( keys[0] != -1 )
+			if( iKeys[0] != -1 )
 			{
-				const char *str = EngFuncs::KeynumToString( keys[0] );
+				const char *str = EngFuncs::KeynumToString( iKeys[0] );
 
 				if( str )
 				{
@@ -267,9 +267,9 @@ void CMenuKeysModel::Update( void )
 				}
 			}
 
-			if( keys[1] != -1 )
+			if( iKeys[1] != -1 )
 			{
-				const char *str = EngFuncs::KeynumToString( keys[1] );
+				const char *str = EngFuncs::KeynumToString( iKeys[1] );
 
 				if( str )
 				{

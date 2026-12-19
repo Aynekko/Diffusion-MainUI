@@ -56,7 +56,7 @@ void CMenuField::VidInit( void )
 {
 	BaseClass::VidInit();
 
-	iCursor = strlen( szBuffer );
+	iCursor = Q_strlen( szBuffer );
 	iScroll = g_FontMgr->CutText( font, szBuffer, m_scChSize, iRealWidth, true );
 
 	iRealWidth = m_scSize.w - UI_OUTLINE_WIDTH * 2;
@@ -121,7 +121,7 @@ void CMenuField::Paste( void )
 	if( !str ) return;
 
 	// send as if typed, so insert / overstrike works properly
-	pasteLen = strlen( str );
+	pasteLen = Q_strlen( str );
 	for( i = 0; i < pasteLen; i++ )
 		Char( str[i] );
 }
@@ -155,7 +155,7 @@ bool CMenuField::KeyDown( int key )
 	}
 	else
 	{
-		int len = strlen( szBuffer );
+		int len = Q_strlen( szBuffer );
 		handled = true; // predict state
 		if( UI::Key::IsInsert( key ) )
 		{
@@ -188,9 +188,9 @@ bool CMenuField::KeyDown( int key )
 		{
 			if( iCursor > 0 )
 			{
-				int pos = Con_UtfMoveLeft( szBuffer, iCursor );
-				memmove( szBuffer + pos, szBuffer + iCursor, len - iCursor + 1 );
-				iCursor = pos;
+				int iPos = Con_UtfMoveLeft( szBuffer, iCursor );
+				memmove( szBuffer + iPos, szBuffer + iCursor, len - iCursor + 1 );
+				iCursor = iPos;
 				if( iScroll )
 					iScroll = Con_UtfMoveLeft( szBuffer, iScroll );
 			}
@@ -199,8 +199,8 @@ bool CMenuField::KeyDown( int key )
 		{
 			if( iCursor < len )
 			{
-				int pos = Con_UtfMoveRight( szBuffer, iCursor, len );
-				memmove( szBuffer + iCursor, szBuffer + pos, len - pos + 1 );
+				int iPos = Con_UtfMoveRight( szBuffer, iCursor, len );
+				memmove( szBuffer + iCursor, szBuffer + iPos, len - iPos + 1 );
 
 				iScroll = g_FontMgr->CutText( font, szBuffer, m_scChSize, iRealWidth, true );
 			}
@@ -290,7 +290,7 @@ void CMenuField::Char( int key )
 		Clear( );
 	}
 
-	len = strlen( szBuffer );
+	len = Q_strlen( szBuffer );
 
 	if( key == 'a' - 'a' + 1 )
 	{
@@ -330,9 +330,9 @@ void CMenuField::Char( int key )
 
 		// in case a character with X bytes replaced by character with Y bytes
 		// where Y < X, e.g. russian replaced by latin
-		int pos = Con_UtfMoveRight( szBuffer, iCursor, len );
-		if( pos != iCursor + 1 )
-			memmove( szBuffer + iCursor + 1, szBuffer + pos, len - pos + 1 );
+		int iPos = Con_UtfMoveRight( szBuffer, iCursor, len );
+		if( iPos != iCursor + 1 )
+			memmove( szBuffer + iCursor + 1, szBuffer + iPos, len - iPos + 1 );
 
 		// in case a character with X bytes replaced by character with Y bytes
 		// where Y > X, e.g. latin replaced by russian
@@ -368,10 +368,10 @@ CMenuField::Draw
 */
 void CMenuField::Draw( void )
 {
-	char	text[UI_MAX_FIELD_LINE];
+	char text[UI_MAX_FIELD_LINE];
 	int	len, drawLen, prestep;
 	int	cursor, x, textHeight;
-	char	cursor_char[3];
+	char cursor_char[3];
 	float y = m_scPos.y;
 	uint textflags = ( iFlags & QMF_DROPSHADOW ) ? ETF_SHADOW : 0;
 	Point newPos = m_scPos;
@@ -380,8 +380,6 @@ void CMenuField::Draw( void )
 
 	if( szStatusText && iFlags & QMF_NOTIFY )
 	{
-		int	x;
-
 		x = m_scPos.x + m_scSize.w + 16 * uiStatic.scaleX;
 
 		int	r, g, b;
@@ -405,7 +403,7 @@ void CMenuField::Draw( void )
 	else cursor_char[0] = '_';
 
 	drawLen = g_FontMgr->CutText( font, szBuffer + iScroll, m_scChSize, m_scSize.w, false );
-	len = strlen( szBuffer ) + 1;
+	len = Q_strlen( szBuffer ) + 1;
 
 	// guarantee that cursor will be visible
 	if( len <= drawLen )

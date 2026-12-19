@@ -240,7 +240,7 @@ void CMenuDropDown::Draw()
 	// arrow
 	CImage &arrow = m_isOpen ? m_ArrowOpened : m_ArrowClosed;
 	Point arrowPoint( arrowX, selectedPos.y + (selectedSize.h - m_ArrowSize.h) / 2 );
-	UI_DrawPic( arrowPoint, m_ArrowSize, -1, arrow );
+	UI_DrawPic( arrowPoint, m_ArrowSize, 0xFFFFFFFFU, arrow );
 }
 
 void CMenuDropDownStr::UpdateEditable()

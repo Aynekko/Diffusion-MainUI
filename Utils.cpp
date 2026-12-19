@@ -365,7 +365,7 @@ int Con_UtfMoveLeft( const char *str, int pos )
 	if( pos == 1 )
 		return 0;
 	
-	for( int i = 0; i < pos - 1; i++ )
+	for( i = 0; i < pos - 1; i++ )
 	{
 		if( state.Decode( (uint8_t)str[i] ) )
 			k = i + 1;

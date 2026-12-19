@@ -638,7 +638,7 @@ class CDefCaselessUtlStringEquals
 {
 public:
 	CDefCaselessUtlStringEquals() {}
-	CDefCaselessUtlStringEquals( int i ) {}
+	CDefCaselessUtlStringEquals( int /*i*/ ) {}
 	inline bool operator()( const CUtlString &lhs, const CUtlString &rhs ) const
 	{ 
 		return ( V_stricmp( lhs.String(), rhs.String() ) == 0 );
@@ -649,7 +649,7 @@ class CDefCaselessUtlStringLess
 {
 public:
 	CDefCaselessUtlStringLess() {}
-	CDefCaselessUtlStringLess( int i ) {}
+	CDefCaselessUtlStringLess( int /*i*/ ) {}
 	inline bool operator()( const CUtlString &lhs, const CUtlString &rhs ) const
 	{ 
 		return ( V_stricmp( lhs.String(), rhs.String() ) < 0 );

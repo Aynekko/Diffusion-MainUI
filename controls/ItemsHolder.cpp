@@ -199,7 +199,6 @@ void CMenuItemsHolder::Char( int ch )
 
 bool CMenuItemsHolder::MouseMove( int x, int y )
 {
-	int i = 0;
 	// region test the active menu items
 	// go in reverse direction, so last items will be first
 	FOR_EACH_VEC_BACK( m_pItems, i )
@@ -246,7 +245,7 @@ bool CMenuItemsHolder::MouseMove( int x, int y )
 	}
 
 	// out of any region
-	if( !i && m_pItems.Count() > 0 )
+	if( m_pItems.Count() > 0 )
 	{
 		ClearBits( m_pItems[m_iCursor]->iFlags, QMF_HASMOUSEFOCUS );
 

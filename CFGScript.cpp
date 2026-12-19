@@ -357,11 +357,11 @@ void CSCR_FreeList( scrvardef_t *list )
 
 			while( i->list.pEntries )
 			{
-				scrvarlistentry_t *next = i->list.pEntries->next;
+				scrvarlistentry_t *next_entry = i->list.pEntries->next;
 				delete[] i->list.pEntries->szName;
 				delete i->list.pEntries;
 
-				i->list.pEntries = next;
+				i->list.pEntries = next_entry;
 			}
 		}
 

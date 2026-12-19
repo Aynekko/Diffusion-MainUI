@@ -472,7 +472,7 @@ bool CMenuTable::KeyDown( int key )
 	return sound != NULL;
 }
 
-void CMenuTable::DrawLine( Point p, const char **psz, size_t size, uint textColor, bool forceCol, uint fillColor )
+void CMenuTable::DrawLine( Point p, const char **psz, size_t iSize, uint textColor, bool forceCol, uint fillColor )
 {
 	size_t i;
 	Size sz;
@@ -489,7 +489,7 @@ void CMenuTable::DrawLine( Point p, const char **psz, size_t size, uint textColo
 		UI_FillRect( p, sz, fillColor );
 	}
 
-	for( i = 0; i < size; i++, p.x += sz.w )
+	for( i = 0; i < iSize; i++, p.x += sz.w )
 	{
 		Point pt = p;
 
@@ -526,7 +526,7 @@ void CMenuTable::DrawLine( Point p, const char **psz, size_t size, uint textColo
 		}
 
 		UI_DrawString( font, pt, sz, psz[i], textColor, m_scChSize,
-			m_pModel->GetAlignmentForColumn( i ), textflags );
+			m_pModel->GetAlignmentForColumn( (int)i ), textflags );
 	}
 }
 
@@ -684,9 +684,9 @@ void CMenuTable::Draw()
 		}
 	}
 
-	int columns = Q_min( m_pModel->GetColumns(), MAX_TABLE_COLUMNS );
+	int iColumns = Q_min( m_pModel->GetColumns(), MAX_TABLE_COLUMNS );
 
-	DrawLine( m_scPos, szHeaderTexts, columns, iHeaderColor, true );
+	DrawLine( m_scPos, szHeaderTexts, iColumns, iHeaderColor, true );
 
 	if( !szBackground )
 	{

@@ -215,7 +215,7 @@ void CMenuCredits::_Init( void )
 
 	// run credits
 	startTime = (gpGlobals->time * 1000) + 500; // make half-seconds delay
-	showTime = bound( 1000, strlen( credits[numLines - 1]) * 1000, 10000 );
+	showTime = bound( 1000, Q_strlen( credits[numLines - 1]) * 1000, 10000 );
 	fadeTime = 0; // will be determined later
 	active = true;
 }

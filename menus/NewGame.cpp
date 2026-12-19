@@ -75,7 +75,7 @@ public:
 
 		CMenuFramework::Show();
 	}
-	void Hide();
+	void Hide( void ) override;
 	void GetConfig(void);
 	void UpdateChapter( void );
 	void Draw( void ) override;

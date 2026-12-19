@@ -78,16 +78,16 @@ public:
 		SetSortingColumn( -1 );
 	}
 
-	void SetUpArrowPicture( const char *upArrow, const char *upArrowFocus, const char *upArrowPressed )
+	void SetUpArrowPicture( const char *pUpArrow, const char *upArrowFocus, const char *upArrowPressed )
 	{
-		szUpArrow = upArrow;
+		szUpArrow = pUpArrow;
 		szUpArrowFocus = upArrowFocus;
 		szUpArrowPressed = upArrowPressed;
 	}
 
-	void SetDownArrowPicture( const char *downArrow, const char *downArrowFocus, const char *downArrowPressed )
+	void SetDownArrowPicture( const char *pDownArrow, const char *downArrowFocus, const char *downArrowPressed )
 	{
-		szDownArrow = downArrow;
+		szDownArrow = pDownArrow;
 		szDownArrowFocus = downArrowFocus;
 		szDownArrowPressed = downArrowPressed;
 	}
@@ -134,7 +134,7 @@ public:
 	CColor iHeaderColor;
 
 private:
-	void DrawLine(Point p, const char **psz, size_t size, uint textColor, bool forceCol, uint fillColor = 0);
+	void DrawLine(Point p, const char **psz, size_t iSize, uint textColor, bool forceCol, uint fillColor = 0);
 	void DrawLine(Point p, int line, uint textColor, bool forceCol, uint fillColor = 0);
 	float Step( void );
 

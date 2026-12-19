@@ -548,12 +548,12 @@ void server_t::UpdateData( void )
 	isGoldSrc = !strcmp( Info_ValueForKey( info, "gs" ), "1" );
 }
 
-void server_t::SetPing( float ping )
+void server_t::SetPing( float fPing )
 {
-	ping = bound( 0.0f, ping, MAX_PING );
+	fPing = bound( 0.0f, fPing, MAX_PING );
 
-	this->ping = ping;
-	snprintf( pingstr, sizeof( pingstr ), "%.f ms", ping * 1000 );
+	this->ping = fPing;
+	Q_snprintf( pingstr, sizeof( pingstr ), "%.f ms", fPing * 1000 );
 }
 
 bool CMenuGameListModel::Sort( int column, bool ascend )
@@ -864,11 +864,11 @@ void CMenuServerBrowser::FavoriteServer()
 	}
 	else
 	{
-		FOR_EACH_VEC( favoritesList, i )
+		FOR_EACH_VEC( favoritesList, j )
 		{
-			if( !strcmp( favoritesList[i].sadr, sadr ) )
+			if( !strcmp( favoritesList[j].sadr, sadr ) )
 			{
-				favoritesList.FastRemove( i );
+				favoritesList.FastRemove( j );
 				break;
 			}
 		}
@@ -990,8 +990,8 @@ void CMenuServerBrowser::QueryServerList( const CUtlVector<favlist_entry_t> &lis
 			list[i].GenerateDummyInfoString( fakeInfoString );
 
 			// history entries are all marked favorited to be kept in the file
-			bool favorite = IsFavorite( adr );
-			server_t serv( adr, fakeInfoString, favorite, true );
+			bool bFavorite = IsFavorite( adr );
+			server_t serv( adr, fakeInfoString, bFavorite, true );
 			serv.UpdateData();
 			serv.SetPing( 9.999f );
 
@@ -1002,7 +1002,7 @@ void CMenuServerBrowser::QueryServerList( const CUtlVector<favlist_entry_t> &lis
 			// visible model is empty (avoid flashing many dummy entries on each refresh)
 			if( curTab == tabSwitch.GetState() && gameListModel.GetRows() == 0 )
 			{
-				gameListModel.AddServerToList( adr, fakeInfoString, favorite, true );
+				gameListModel.AddServerToList( adr, fakeInfoString, bFavorite, true );
 				OnChangeSelectedServer();
 			}
 		}
@@ -1773,22 +1773,22 @@ void CMenuServerBrowser::AddServerToList( netadr_t adr, const char *info )
 	if( m_bLanOnly )
 	{
 		CUtlVector<server_t> &buf = m_LanServers;
-		int pos = -1;
+		int iPos = -1;
 		for( int i = 0; i < buf.Count(); ++i )
 		{
 			if( !EngFuncs::NET_CompareAdr( &buf[i].adr, &adr ) )
 			{
-				pos = i;
+				iPos = i;
 				break;
 			}
 		}
 
-		if( pos >= 0 )
+		if( iPos >= 0 )
 		{
-			Q_strncpy( buf[pos].info, info, sizeof( buf[pos].info ) );
-			buf[pos].UpdateData();
-			buf[pos].SetPing( EngFuncs::DoubleTime() - gameListModel.serversRefreshTime );
-			buf[pos].pending_info = false;
+			Q_strncpy( buf[iPos].info, info, sizeof( buf[iPos].info ) );
+			buf[iPos].UpdateData();
+			buf[iPos].SetPing( EngFuncs::DoubleTime() - gameListModel.serversRefreshTime );
+			buf[iPos].pending_info = false;
 		}
 		else
 		{
@@ -1864,22 +1864,22 @@ void CMenuServerBrowser::AddServerToList( netadr_t adr, const char *info )
 
 	// Add or update entry in per-tab buffer
 	CUtlVector<server_t> &buf = m_InternetServers[targetTab];
-	int pos = -1;
+	int iPos = -1;
 	for( int i = 0; i < buf.Count(); ++i )
 	{
 		if( !EngFuncs::NET_CompareAdr( &buf[i].adr, &adr ) )
 		{
-			pos = i;
+			iPos = i;
 			break;
 		}
 	}
 
-	if( pos >= 0 )
+	if( iPos >= 0 )
 	{
-		Q_strncpy( buf[pos].info, info, sizeof( buf[pos].info ) );
-		buf[pos].UpdateData();
-		buf[pos].SetPing( EngFuncs::DoubleTime() - gameListModel.serversRefreshTime );
-		buf[pos].pending_info = false;
+		Q_strncpy( buf[iPos].info, info, sizeof( buf[iPos].info ) );
+		buf[iPos].UpdateData();
+		buf[iPos].SetPing( EngFuncs::DoubleTime() - gameListModel.serversRefreshTime );
+		buf[iPos].pending_info = false;
 	}
 	else
 	{

@@ -113,14 +113,14 @@ size_t CUtlString::FormatV( const char *pFormat, va_list args )
 
 	// format into that space, which is certainly enough
 	va_copy( args_copy, args );
-	len = _vsnprintf( NULL, 0, pFormat, args_copy );
+	len = vsnprintf( NULL, 0, pFormat, args_copy );
 	va_end( args_copy );
 
 	FreePv( m_pchString );
 	m_pchString = (char *)PvAlloc( len + 1 );
 
 	va_copy( args_copy, args );
-	len2 = _vsnprintf( m_pchString, len + 1, pFormat, args_copy );
+	len2 = vsnprintf( m_pchString, len + 1, pFormat, args_copy );
 	va_end( args_copy );
 
 	if( len2 < 0 || len2 > len )
@@ -144,13 +144,13 @@ size_t CUtlString::VAppendFormat( const char *pFormat, va_list args )
 
 	// format into that space, which is certainly enough
 	va_copy( args_copy, args );
-	len = _vsnprintf( pstrFormatted, sizeof( pstrFormatted ), pFormat, args_copy );
+	len = vsnprintf( pstrFormatted, sizeof( pstrFormatted ), pFormat, args_copy );
 	va_end( args_copy );
 
 	if( len < 0 )
 	{
 		va_copy( args_copy, args );
-		required_len = _vsnprintf( NULL, 0, pFormat, args_copy );
+		required_len = vsnprintf( NULL, 0, pFormat, args_copy );
 		va_end( args_copy );
 	}
 	else if( len > sizeof( pstrFormatted ))
@@ -168,7 +168,7 @@ size_t CUtlString::VAppendFormat( const char *pFormat, va_list args )
 		}
 
 		va_copy( args_copy, args );
-		len = _vsnprintf( large_buf, required_len + 1, pFormat, args_copy );
+		len = vsnprintf( large_buf, required_len + 1, pFormat, args_copy );
 		va_end( args_copy );
 		if( len < 0 || len > required_len )
 		{

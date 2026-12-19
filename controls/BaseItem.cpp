@@ -156,22 +156,22 @@ void CMenuBaseItem::CalcPosition()
 
 	if( m_scPos.x < 0 )
 	{
-		int pos;
+		int iPos;
 		if( m_pParent && !IsAbsolutePositioned() )
-			pos = m_pParent->GetRenderSize().w;
-		else pos = ScreenWidth;
+			iPos = m_pParent->GetRenderSize().w;
+		else iPos = ScreenWidth;
 
-		m_scPos.x = pos + m_scPos.x;
+		m_scPos.x = iPos + m_scPos.x;
 	}
 
 	if( m_scPos.y < 0 )
 	{
-		int pos;
+		int iPos;
 		if( m_pParent && !IsAbsolutePositioned() )
-			pos = m_pParent->GetRenderSize().h;
-		else pos = ScreenHeight;
+			iPos = m_pParent->GetRenderSize().h;
+		else iPos = ScreenHeight;
 
-		m_scPos.y = pos + m_scPos.y;
+		m_scPos.y = iPos + m_scPos.y;
 	}
 
 	if( !IsAbsolutePositioned() && m_pParent )
@@ -196,22 +196,22 @@ void CMenuBaseItem::CalcSizes()
 
 	if( m_scSize.w < 0 )
 	{
-		int size;
+		int iSize;
 		if( m_pParent && !IsAbsolutePositioned() )
-			size = m_pParent->GetRenderSize().w;
-		else size = ScreenWidth;
+			iSize = m_pParent->GetRenderSize().w;
+		else iSize = ScreenWidth;
 
-		m_scSize.w = size + m_scSize.w - m_scPos.x;
+		m_scSize.w = iSize + m_scSize.w - m_scPos.x;
 	}
 
 	if( m_scSize.h < 0 )
 	{
-		int size;
+		int iSize;
 		if( m_pParent && !IsAbsolutePositioned() )
-			size = m_pParent->GetRenderSize().h;
-		else size = ScreenHeight;
+			iSize = m_pParent->GetRenderSize().h;
+		else iSize = ScreenHeight;
 
-		m_scSize.h = size + m_scSize.h - m_scPos.y;
+		m_scSize.h = iSize + m_scSize.h - m_scPos.y;
 	}
 }
 

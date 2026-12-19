@@ -146,7 +146,7 @@ public:
 private:
 	void _Init() override;
 	void _VidInit() override;
-	void Draw();
+	void Draw( void ) override;
 	void Think() override;
 
 	void VidInit( bool connected );

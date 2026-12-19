@@ -517,9 +517,9 @@ int CBaseFont::DrawCharacter( int ch, Point pt, int charH, const unsigned int co
 	{
 		CBaseFont::glyph_t &glyph = m_glyphs[idx];
 
-		int r, g, b, alpha;
+		int R, G, B, alpha;
 
-		UnpackRGBA( r, g, b, alpha, color );
+		UnpackRGBA( R, G, B, alpha, color );
 
 #ifdef SCALE_FONTS	// Scale font
 		if( charH > 0 )
@@ -536,7 +536,7 @@ int CBaseFont::DrawCharacter( int ch, Point pt, int charH, const unsigned int co
 
 		pt.x += a;
 
-		EngFuncs::PIC_Set( glyph.texture, r, g, b, alpha );
+		EngFuncs::PIC_Set( glyph.texture, R, G, B, alpha );
 		if( forceAdditive )
 			EngFuncs::PIC_DrawAdditive( pt, charSize, &glyph.rect );
 		else
@@ -575,7 +575,8 @@ struct cached_font_t
 bool CBaseFont::ReadFromCache( const char *filename, charRange_t *range, size_t rangeSize )
 {
 	char path[512];
-	int size, i, j, charsCount = 0;
+	int size;
+	uint32_t i, j, charsCount = 0;
 	byte *data;
 	cached_font_t *hdr;
 	char_data_t *ch;
@@ -596,7 +597,7 @@ bool CBaseFont::ReadFromCache( const char *filename, charRange_t *range, size_t 
 	}
 
 	for( i = 0; i < rangeSize; i++ )
-		charsCount += range[i].Length();
+		charsCount += (uint32_t)range[i].Length();
 
 	hdr = reinterpret_cast<cached_font_t *>(data);
 
@@ -672,11 +673,11 @@ bool CBaseFont::ReadFromCache( const char *filename, charRange_t *range, size_t 
 
 	for( i = 0; i < rangeSize; i++ )
 	{
-		charsCount = range[i].Length();
+		charsCount = (uint32_t)range[i].Length();
 
 		for( j = 0; j < charsCount; j++ )
 		{
-			if( ch->ch != range[i].Character( j ) )
+			if( ch->ch != (uint32_t)range[i].Character( j ) )
 			{
 				Con_Printf( "Font cache file has different character set. Expected %d, got %d", range[i].Character( j ), ch->ch );
 				EngFuncs::COM_FreeFile( data );
@@ -714,7 +715,7 @@ bool CBaseFont::ReadFromCache( const char *filename, charRange_t *range, size_t 
 void CBaseFont::SaveToCache( const char *filename, charRange_t *range, size_t rangeSize, CBMP *bmp )
 {
 	char path[512];
-	int i, j;
+	uint32_t i, j;
 	uint32_t charsCount = 0;
 	byte *data, *buf_p;
 	size_t size = 0, bmpSize = bmp->GetBitmapHdr()->fileSize;
@@ -724,7 +725,7 @@ void CBaseFont::SaveToCache( const char *filename, charRange_t *range, size_t ra
 		filename++;
 
 	for( i = 0; i < rangeSize; i++ )
-		charsCount += range[i].Length();
+		charsCount += (uint32_t)range[i].Length();
 
 	size = sizeof( cached_font_t ) +
 		charsCount * sizeof( char_data_t ) +
@@ -740,7 +741,7 @@ void CBaseFont::SaveToCache( const char *filename, charRange_t *range, size_t ra
 
 	for( i = 0; i < rangeSize; i++ )
 	{
-		charsCount = range[i].Length();
+		charsCount = (uint32_t)range[i].Length();
 
 		for( j = 0; j < charsCount; j++ )
 		{
@@ -767,11 +768,11 @@ void CBaseFont::SaveToCache( const char *filename, charRange_t *range, size_t ra
 
 	memcpy( buf_p, bmp->GetBitmapHdr(), bmpSize );
 
-	if( buf_p + bmpSize - data != size )
+	if( (size_t)(buf_p + bmpSize - data) != size )
 		Host_Error( "%s: %i: buf_p + bmpSize - data != size", __FILE__, __LINE__ );
 
 	V_snprintf( path, sizeof( path ), ".fontcache/%s", filename );
-	EngFuncs::COM_SaveFile( path, data, size );
+	EngFuncs::COM_SaveFile( path, data, (int)size );
 
 	delete[] data;
 }

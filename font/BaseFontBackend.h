@@ -47,7 +47,7 @@ struct charRange_t
 	{
 		if( sequence )
 			return sequence[pos];
-		return chMin + pos;
+		return (int)(chMin + pos);
 	}
 };
 
@@ -137,9 +137,9 @@ private:
 		int ch;
 		int a, b, c;
 
-		bool operator< ( const abc_t &a ) const
+		bool operator< ( const abc_t &o ) const
 		{
-			return ch < a.ch;
+			return ch < o.ch;
 		}
 	};
 

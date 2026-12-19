@@ -109,7 +109,7 @@ int CBitmapFont::DrawCharacter(int ch, Point pt, int charH, const unsigned int c
 	{
 		int i;
 		for( i = 0; i < 64; i++ )
-			if( table_cp1251[i] == ch )
+			if( table_cp1251[i] == (uint32_t)ch )
 				ch = i + 0x80;
 	}
 

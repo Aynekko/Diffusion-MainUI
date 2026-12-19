@@ -192,7 +192,8 @@ static void UI_InitAliasStrings( void )
 
 int UTFToCP1251( char *out, const char *instr, int len, int maxoutlen )
 {
-	int m = -1, k = 0, uc = 0;
+	int m = -1, k = 0;
+	uint32_t uc = 0;
 	const char *inbegin = instr;
 	char *outbegin = out;
 
@@ -297,9 +298,6 @@ int UTFToCP1251( char *out, const char *instr, int len, int maxoutlen )
 				}
 				continue;
 			}
-
-			*out++ = *instr++;
-			continue;
 		}
 		instr++;
 	}

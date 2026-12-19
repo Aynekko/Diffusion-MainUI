@@ -219,24 +219,24 @@ void CWinAPIFont::GetCharRGBA( int ch, Point pt, Size sz, unsigned char *rgba, S
 				{
 					unsigned char grayscale = lpbuf[( j*wide + i )];
 
-					float r, g, b, a;
+					float R, G, B, A;
 					if( grayscale )
 					{
-						r = g = b = 1.0f;
-						a = ( grayscale + 0 ) / 64.0f;
-						if( a > 1.0f ) a = 1.0f;
+						R = G = B = 1.0f;
+						A = ( grayscale + 0 ) / 64.0f;
+						if( A > 1.0f ) a = 1.0f;
 					}
 					else
 					{
-						r = g = b = 0.0f;
-						a = 0.0f;
+						R = G = B = 0.0f;
+						A = 0.0f;
 					}
 
 					unsigned char *dst = &rgba[( y*sz.w + x ) * 4];
-					dst[0] = ( unsigned char )( r * 255.0f );
-					dst[1] = ( unsigned char )( g * 255.0f );
-					dst[2] = ( unsigned char )( b * 255.0f );
-					dst[3] = ( unsigned char )( a * 255.0f );
+					dst[0] = ( unsigned char )( R * 255.0f );
+					dst[1] = ( unsigned char )( G * 255.0f );
+					dst[2] = ( unsigned char )( B * 255.0f );
+					dst[3] = ( unsigned char )( A * 255.0f );
 				}
 			}
 		}
@@ -287,23 +287,23 @@ void CWinAPIFont::GetCharRGBA( int ch, Point pt, Size sz, unsigned char *rgba, S
 					unsigned char *dst = &rgba[( i + j*sz.w ) * 4];
 
 					// Don't want anything drawn for tab characters.
-					unsigned char r, g, b;
+					unsigned char R, G, B;
 					if( ch == '\t' )
 					{
-						r = g = b = 0;
+						R = G = B = 0;
 					}
 					else
 					{
-						r = src[0];
-						g = src[1];
-						b = src[2];
+						R = src[0];
+						G = src[1];
+						B = src[2];
 					}
 
 					// generate alpha based on luminance conversion
-					dst[0] = r;
-					dst[1] = g;
-					dst[2] = b;
-					dst[3] = ( unsigned char )( ( float )r * 0.34f + ( float )g * 0.55f + ( float )b * 0.11f );
+					dst[0] = R;
+					dst[1] = G;
+					dst[2] = B;
+					dst[3] = ( unsigned char )( ( float )R * 0.34f + ( float )G * 0.55f + ( float )B * 0.11f );
 				}
 			}
 		}

@@ -58,12 +58,12 @@ private:
 
 public:
 	CMenuVidOptions() : CMenuFramework( "CMenuVidOptions" ) { }
-	void SaveAndPopMenu() override;
-	void UpdateConfig();
-	void GetConfig();
-	void Show();
-	void Hide();
-	void Draw( void );
+	void SaveAndPopMenu( void ) override;
+	void UpdateConfig( void );
+	void GetConfig( void );
+	void Show( void ) override;
+	void Hide( void ) override;
+	void Draw( void ) override;
 
 	void WriteAnisotropy( void );
 	void WriteAntiAliasing( void );
@@ -473,7 +473,7 @@ void CMenuVidOptions::Draw( void )
 {
 	char fps[32];
 	int fpsvalue = UI_GetFPS();
-	sprintf_s( fps, "%i FPS", fpsvalue );
+	Q_snprintf( fps, sizeof( fps ), "%i FPS", fpsvalue );
 
 	unsigned int txtcolor = g_iColorTable[1]; // red
 	if( fpsvalue >= 30 && fpsvalue < 60 )

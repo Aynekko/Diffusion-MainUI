@@ -51,7 +51,7 @@ public:
 	void SetBuffer( const char *buffer )
 	{
 		Q_strncpy( szBuffer, buffer, sizeof( szBuffer ) );
-		iCursor = strlen( szBuffer );
+		iCursor = Q_strlen( szBuffer );
 		iScroll = g_FontMgr->CutText( font, szBuffer, m_scChSize, iRealWidth, true );
 		SetCvarString( szBuffer );
 	}

@@ -108,7 +108,7 @@ void CMenuFramework::VidInit()
 		EngFuncs::CvarSetValue( "ui_is_active", 1 );
 }
 
-CMenuPicButton *CMenuFramework::AddButton( const char *szName, const char *szStatus, EDefaultBtns buttonPicId, CEventCallback onReleased, int iFlags )
+CMenuPicButton *CMenuFramework::AddButton( const char *pName, const char *szStatus, EDefaultBtns buttonPicId, CEventCallback event_onReleased, int flags )
 {
 	if( m_iBtnsNum >= MAX_FRAMEWORK_PICBUTTONS )
 	{
@@ -118,10 +118,10 @@ CMenuPicButton *CMenuFramework::AddButton( const char *szName, const char *szSta
 
 	CMenuPicButton *btn = new CMenuPicButton();
 
-	btn->SetNameAndStatus( szName, szStatus );
+	btn->SetNameAndStatus( pName, szStatus );
 	btn->SetPicture( buttonPicId );
-	btn->iFlags |= iFlags;
-	btn->onReleased = onReleased;
+	btn->iFlags |= flags;
+	btn->onReleased = event_onReleased;
 	btn->SetCoord( 72, MenuYOffset + 230 + m_iBtnsNum * 50 );
 	AddItem( btn );
 
@@ -130,7 +130,7 @@ CMenuPicButton *CMenuFramework::AddButton( const char *szName, const char *szSta
 	return btn;
 }
 
-CMenuPicButton *CMenuFramework::AddButton( const char *szName, const char *szStatus, const char *szButtonPath, CEventCallback onReleased, int iFlags, int hotkey )
+CMenuPicButton *CMenuFramework::AddButton( const char *pName, const char *szStatus, const char *szButtonPath, CEventCallback event_onReleased, int flags, int hotkey )
 {
 	if( m_iBtnsNum >= MAX_FRAMEWORK_PICBUTTONS )
 	{
@@ -140,10 +140,10 @@ CMenuPicButton *CMenuFramework::AddButton( const char *szName, const char *szSta
 
 	CMenuPicButton *btn = new CMenuPicButton();
 
-	btn->SetNameAndStatus( szName, szStatus );
+	btn->SetNameAndStatus( pName, szStatus );
 	btn->SetPicture( szButtonPath, hotkey );
-	btn->iFlags |= iFlags;
-	btn->onReleased = onReleased;
+	btn->iFlags |= flags;
+	btn->onReleased = event_onReleased;
 	btn->SetCoord( 72, 230 + m_iBtnsNum * 50 );
 	AddItem( btn );
 

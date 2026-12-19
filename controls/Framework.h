@@ -41,11 +41,11 @@ public:
 
 	bool KeyDown( int key ) override;
 
-	CMenuPicButton *AddButton( const char *szName, const char *szStatus,
-		EDefaultBtns iButton, CEventCallback onReleased = CEventCallback(), int iFlags = 0 );
+	CMenuPicButton *AddButton( const char *pName, const char *szStatus,
+		EDefaultBtns iButton, CEventCallback event_onReleased = CEventCallback(), int flags = 0 );
 
-	CMenuPicButton *AddButton( const char *szName, const char *szStatus,
-		const char *szButtonPath, CEventCallback onReleased = CEventCallback(), int iFlags = 0, int hotkey = 0 );
+	CMenuPicButton *AddButton( const char *pName, const char *szStatus,
+		const char *szButtonPath, CEventCallback event_onReleased = CEventCallback(), int flags = 0, int hotkey = 0 );
 
 	void RealignButtons();
 

@@ -207,7 +207,7 @@ public:
 		{
 			// silently fixup hdr WTF?
 			hdr->colors = 256;
-			return (1 << hdr->bitsPerPixel) * sizeof( rgbquad_t );
+			return ((size_t)1 << hdr->bitsPerPixel) * sizeof( rgbquad_t );
 		}
 
 		return hdr->colors * sizeof( rgbquad_t );

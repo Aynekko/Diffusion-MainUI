@@ -250,8 +250,7 @@ int V_snprintf( char *pDest, size_t bufferLen, char const *pFormat, ... )
 	va_list marker;
 
 	va_start( marker, pFormat );
-	// _vsnprintf will not write a terminator if the output string uses the entire buffer you provide
-	int len = _vsnprintf( pDest, bufferLen, pFormat, marker );
+	int len = vsnprintf( pDest, bufferLen, pFormat, marker );
 	va_end( marker );
 
 	// Len < 0 represents an overflow on windows; len > buffer length on posix
@@ -270,7 +269,7 @@ int V_vsnprintf( char *pDest, int bufferLen, char const *pFormat, va_list params
 	Assert( pDest != NULL );
 	Assert( pFormat != NULL );
 
-	int len = _vsnprintf( pDest, bufferLen, pFormat, params );
+	int len = vsnprintf( pDest, bufferLen, pFormat, params );
 
 	// Len < 0 represents an overflow on windows; len > buffer length on posix
 	if (( len < 0 ) || (len >= bufferLen ) )
@@ -292,7 +291,7 @@ int V_vsnprintfRet( char *pDest, int bufferLen, const char *pFormat, va_list par
 	if ( !pbTruncated )
 		pbTruncated = &bTruncatedUnderstudy;
 
-	int len = _vsnprintf( pDest, bufferLen, pFormat, params );
+	int len = vsnprintf( pDest, bufferLen, pFormat, params );
 
 	// Len < 0 represents an overflow on windows; len > buffer length on posix
 	if (( len < 0 ) || (len >= bufferLen ) )
@@ -319,36 +318,35 @@ int V_vsnprintfRet( char *pDest, int bufferLen, const char *pFormat, va_list par
 //			max_chars_to_copy - COPY_ALL_CHARACTERS in pSrc or max # to copy
 // Output : char * the copied buffer
 //-----------------------------------------------------------------------------
-char *V_strncat(char *pDest, const char *pSrc, size_t destBufferSize, int max_chars_to_copy )
+char *V_strncat( char *pDest, const char *pSrc, size_t destBufferSize, int max_chars_to_copy )
 {
-	size_t charstocopy = (size_t)0;
-
 	Assert( pDest != NULL );
 	Assert( pSrc != NULL );
-	
-	size_t len = strlen(pDest);
+
+	size_t len = strlen( pDest );
 	size_t srclen = strlen( pSrc );
-	if ( max_chars_to_copy <= COPY_ALL_CHARACTERS )
-	{
+	size_t charstocopy;
+
+	if( max_chars_to_copy <= COPY_ALL_CHARACTERS )
 		charstocopy = srclen;
-	}
 	else
-	{
 		charstocopy = (size_t)Min( max_chars_to_copy, (int)srclen );
-	}
 
-	if ( len + charstocopy >= destBufferSize )
-	{
-		charstocopy = destBufferSize - len - 1;
-	}
-
-	if ( (ptrdiff_t)charstocopy <= 0 )
-	{
+	// no room at all (also covers len >= destBufferSize, avoiding unsigned wraparound)
+	if( len + 1 >= destBufferSize )
 		return pDest;
-	}
 
-	char *pOut = strncat( pDest, pSrc, charstocopy );
-	return pOut;
+	// leave room for the terminator
+	if( len + charstocopy >= destBufferSize )
+		charstocopy = destBufferSize - len - 1;
+
+	if( charstocopy == 0 )
+		return pDest;
+
+	memcpy( pDest + len, pSrc, charstocopy );
+	pDest[len + charstocopy] = 0;
+
+	return pDest;
 }
 
 void V_SplitString2( const char *pString, const char * const *pSeparators, int nSeparators, CUtlVector<char*> &outStrings, bool bIncludeEmptyStrings )

@@ -102,7 +102,7 @@ void UI_LoadBmpButtons( void )
 		if( pInfoHdr->biClrUsed == 0 )
 		{
 			pInfoHdr->biClrUsed = 256;
-			palette_sz = (1 << pInfoHdr->biBitCount) * sizeof( RGBQUAD );
+			palette_sz = ((size_t)1 << pInfoHdr->biBitCount) * sizeof( RGBQUAD );
 		}
 		else palette_sz = pInfoHdr->biClrUsed * sizeof( RGBQUAD );
 	}
@@ -130,7 +130,7 @@ void UI_LoadBmpButtons( void )
 
 	for( int i = 0; i < pic_count; i++ )
 	{
-		sprintf( fname, "#btns_%d.bmp", i );
+		Q_snprintf( fname, sizeof( fname ), "#btns_%d.bmp", i );
 
 		int offset = 0;
 		memcpy( &raw_img_buff[offset], &NewFileHdr, sizeof( BITMAPFILEHEADER ));

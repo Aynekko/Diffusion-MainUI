@@ -1239,5 +1239,7 @@ void UI_Shutdown( void )
 	delete uiStatic.background;
 	delete g_FontMgr;
 
-	memset( &uiStatic, 0, sizeof( uiStatic_t ));
+	uiStatic.bgmaps.Purge();
+
+	memset( (void *)&uiStatic, 0, sizeof( uiStatic_t ) );
 }

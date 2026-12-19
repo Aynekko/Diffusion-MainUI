@@ -83,19 +83,19 @@ public:
 	public:
 		void Update() override;
 
-		int GetFullPath( char *buf, size_t size, int pos )
+		int GetFullPath( char *buf, size_t iSize, int iPos )
 		{
 			const char *file, *ext;
 
-			file = Element( pos ).String();
-			ext = IsPng( pos ) ? "png" : "bmp";
+			file = Element( iPos ).String();
+			ext = IsPng( iPos ) ? "png" : "bmp";
 
-			return snprintf( buf, size, "logos/%s.%s", file, ext );
+			return snprintf( buf, iSize, "logos/%s.%s", file, ext );
 		}
 
-		bool IsPng( int pos )
+		bool IsPng( int iPos )
 		{
-			return m_isPngs[pos];
+			return m_isPngs[iPos];
 		}
 
 	private:
@@ -169,7 +169,7 @@ UI_PlayerSetup_FindModels
 */
 void CMenuPlayerSetup::CModelListModel::Update( void )
 {
-	char	name[256];
+	char c_name[256];
 	char **filenames;
 	int numFiles, i;
 
@@ -182,12 +182,12 @@ void CMenuPlayerSetup::CModelListModel::Update( void )
 	// build the model list
 	for( i = 0; i < numFiles; i++ )
 	{
-		COM_FileBase( filenames[i], name, sizeof( name ) );
-		Q_strncpy( models[m_iCount], name, sizeof( models[0] ) );
+		COM_FileBase( filenames[i], c_name, sizeof( c_name ) );
+		Q_strncpy( models[m_iCount], c_name, sizeof( models[0] ) );
 
 		// check if the path is a valid model
-		snprintf( name, sizeof( name ), "models/player/%s/%s.mdl", models[m_iCount], models[m_iCount] );
-		if( !EngFuncs::FileExists( name ) )
+		snprintf( c_name, sizeof( c_name ), "models/player/%s/%s.mdl", models[m_iCount], models[m_iCount] );
+		if( !EngFuncs::FileExists( c_name ) )
 			continue;
 
 		m_iCount++;
@@ -293,7 +293,7 @@ void CMenuPlayerSetup::UpdateModel()
 
 void CMenuPlayerSetup::UpdateLogo()
 {
-	const int pos = logo.GetCurrentValue();
+	const int iPos = logo.GetCurrentValue();
 
 	logoImage.r = g_LogoColors[0].r;
 	logoImage.g = g_LogoColors[0].g;
@@ -301,14 +301,14 @@ void CMenuPlayerSetup::UpdateLogo()
 	logoColor.SetCurrentValue( L( g_LogoColors[0].name ) );
 	logoColor.SetGrayed( true );
 
-	if( pos < 0 )
+	if( iPos < 0 )
 	{
 		logoImage.hImage = 0;
 		return;
 	}
 
 	char filename[1024];
-	const int temp = logosModel.GetFullPath( filename, sizeof( filename ), pos );
+	const int temp = logosModel.GetFullPath( filename, sizeof( filename ), iPos );
 	if( (temp < 0) || (temp > sizeof( filename )) )
 	{
 		logoImage.hImage = 0;
@@ -317,7 +317,7 @@ void CMenuPlayerSetup::UpdateLogo()
 
 	logoImage.hImage = EngFuncs::PIC_Load( filename, 0 );
 
-	if( !logosModel.IsPng( pos ) )
+	if( !logosModel.IsPng( iPos ) )
 	{
 		CBMP *bmpFile = CBMP::LoadFile( filename );
 		if( bmpFile->GetBitmapHdr()->bitsPerPixel == 8 )
@@ -363,18 +363,18 @@ void CMenuPlayerSetup::ApplyColorToLogoPreview()
 void CMenuPlayerSetup::WriteNewLogo( void )
 {
 	char filename[1024];
-	int pos = logo.GetCurrentValue();
+	int iPos = logo.GetCurrentValue();
 
-	if( pos < 0 || hideLogos )
+	if( iPos < 0 || hideLogos )
 		return;
 
 	EngFuncs::DeleteFile( "logos/remapped.png" );
 	EngFuncs::DeleteFile( "logos/remapped.bmp" );
 
-	logosModel.GetFullPath( filename, sizeof( filename ), pos );
+	logosModel.GetFullPath( filename, sizeof( filename ), iPos );
 
 	// TODO: check file size and throw a messagebox if it's too big?
-	if( logosModel.IsPng( pos ) )
+	if( logosModel.IsPng( iPos ) )
 	{
 		int len;
 		void *afile = EngFuncs::COM_LoadFile( filename, &len );

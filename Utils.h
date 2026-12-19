@@ -187,6 +187,75 @@ inline size_t Q_strncpy( char *dst, const char *src, size_t size )
 	return len; // count does not include NULL
 }
 
+inline int Q_vsnprintf( char *buffer, size_t buffersize, const char *format, va_list args )
+{
+	int result = vsnprintf( buffer, buffersize, format, args );
+
+	if( result < 0 || result >= buffersize )
+	{
+		buffer[buffersize - 1] = '\0';
+		return -1;
+	}
+	return result;
+}
+
+inline int Q_snprintf( char *buffer, size_t buffersize, const char *format, ... )
+{
+	va_list	args;
+	int	result;
+
+	va_start( args, format );
+	result = Q_vsnprintf( buffer, buffersize, format, args );
+	va_end( args );
+
+	return result;
+}
+
+inline int Q_strlen( const char *string )
+{
+	if( !string ) return 0;
+
+	int len = 0;
+	const char *p = string;
+	while( *p )
+	{
+		p++;
+		len++;
+	}
+	return len;
+}
+
+inline size_t Q_strncat( char *dst, const char *src, size_t size )
+{
+	if( !dst || !src || !size )
+		return 0;
+
+	char *d = dst;
+	const char *s = src;
+	size_t n = size;
+	size_t dlen;
+
+	// find the end of dst and adjust bytes left but don't go past end
+	while( n-- != 0 && *d != '\0' ) d++;
+	dlen = d - dst;
+	n = size - dlen;
+
+	if( n == 0 ) return(dlen + Q_strlen( s ));
+
+	while( *s != '\0' )
+	{
+		if( n != 1 )
+		{
+			*d++ = *s;
+			n--;
+		}
+		s++;
+	}
+
+	*d = '\0';
+	return(dlen + (s - src)); // count does not include NULL
+}
+
 #define CS_SIZE			64	// size of one config string
 #define CS_TIME			16	// size of time string
 

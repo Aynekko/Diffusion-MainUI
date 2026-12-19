@@ -32,7 +32,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #define TOTAL_ACHIEVEMENTS 35
 
 // must be the same as in client
-enum Achievements_e
+const enum Achievements_e
 {
 	ACH_BULLETSFIRED = 0,	// 0 fire # bullets
 	ACH_JUMPS,				// 1 jump # times
@@ -166,16 +166,16 @@ class CMenuAchievementModel : public CMenuBaseModel
 public:
 	CMenuAchievementModel( CMenuAchievements *parent ) : parent( parent ) { }
 
-	void Update();
-	int GetRows() const
+	void Update( void ) override;
+	int GetRows( void ) const override
 	{
 		return TOTAL_ACHIEVEMENTS;
 	}
-	int GetColumns() const
+	int GetColumns( void ) const override
 	{
 		return 5; // title, description, current value, goal value, completed(yes/no, 1/0)
 	}
-	const char *GetCellText( int line, int column )
+	const char *GetCellText( int line, int column ) override
 	{
 		switch( column )
 		{
@@ -196,7 +196,7 @@ public:
 		return QM_LEFT;
 	}
 
-	bool IsCellTextWrapped( int line, int column )
+	bool IsCellTextWrapped( int line, int column ) override
 	{
 		return false;
 	}
@@ -226,14 +226,13 @@ private:
 public:
 	typedef CMenuFramework BaseClass;
 	CMenuAchievements() : CMenuFramework( "CMenuAchievements" ), achListModel( this ) { }
-	void Show();
-	void Hide();
-//	void SaveAndPopMenu() override;
+	void Show( void ) override;
+	void Hide( void ) override;
 	void GetConfig( void );
 	int	outlineWidth;
 	void ResetAchievements( );
 	void ShowDialog();
-	void Draw();
+	void Draw( void ) override;
 
 	float UpdateTime; // delay the file update after changes
 	bool DoUpdate;
@@ -373,33 +372,33 @@ void CMenuAchievementModel::Update( void )
 
 		// current values
 		if( i == ACH_CARDISTANCE || i == ACH_WATERJETDISTANCE )
-			sprintf_s( current[i], "%i m", pData->value[i] );
+			Q_snprintf( current[i], sizeof( current[i] ), "%i m", pData->value[i] );
 		else if( novalue )
 			current[i][0] = '\0';
 		else
-			sprintf_s( current[i], "%i", pData->value[i] );
+			Q_snprintf( current[i], sizeof( current[i] ), "%i", pData->value[i] );
 		
 		// completed or not
 		if( pData->completion[i] == true )
 		{
-			sprintf_s( completed[i], "^2YES^7" );
-			sprintf_s( title[i], "^2%s^7", L( AchievementTitles[i] ) );
+			Q_snprintf( completed[i], sizeof( completed[i] ), "^2YES^7" );
+			Q_snprintf( title[i], sizeof( title[i] ), "^2%s^7", L( AchievementTitles[i] ) );
 		}
 		else
 		{
-			sprintf_s( completed[i], "^1NO^7" );
-			sprintf_s( title[i], "^1%s^7", L( AchievementTitles[TOTAL_ACHIEVEMENTS] ) ); // locked
+			Q_snprintf( completed[i], sizeof( completed[i] ), "^1NO^7" );
+			Q_snprintf( title[i], sizeof( title[i] ), "^1%s^7", L( AchievementTitles[TOTAL_ACHIEVEMENTS] ) ); // locked
 		}
 
 		// goals
 		if( i == ACH_CARDISTANCE || i == ACH_WATERJETDISTANCE )
-			sprintf_s( goal[i], "%i m", pData->goal[i] );
+			Q_snprintf( goal[i], sizeof( goal[i] ), "%i m", pData->goal[i] );
 		else if( novalue )
 			goal[i][0] = '\0';
 		else
-			sprintf_s( goal[i], "%i", pData->goal[i] );
+			Q_snprintf( goal[i], sizeof( goal[i] ), "%i", pData->goal[i] );
 
-		sprintf_s( description[i], L( AchievementDescriptions[i] ) );
+		Q_strncpy( description[i], L( AchievementDescriptions[i] ), sizeof( description[i] ) );
 	}
 
 	m_iNumItems = TOTAL_ACHIEVEMENTS;

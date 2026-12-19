@@ -170,12 +170,12 @@ void CMenuTouchButtons::CMenuColor::Draw()
 {
 	CMenuTouchButtons *parent = (CMenuTouchButtons *)Parent();
 
-	uint color = ((uint)parent->blue.GetCurrentValue()) |
+	uint iColor = ((uint)parent->blue.GetCurrentValue()) |
 		(((uint)parent->green.GetCurrentValue()) << 8) |
 		(((uint)parent->red.GetCurrentValue()) << 16) |
 		(((uint)parent->alpha.GetCurrentValue()) << 24);
 
-	UI_FillRect( m_scPos, m_scSize, color );
+	UI_FillRect( m_scPos, m_scSize, iColor );
 }
 
 void CMenuTouchButtons::CMenuButtonPreview::Draw()
@@ -204,9 +204,9 @@ void CMenuTouchButtons::DeleteButton()
 {
 	int i = buttonList.GetCurrentIndex();
 	if( i > 0 ) buttonList.SetCurrentIndex( i - 1 );
-	char command[512];
-	snprintf( command, 512, "touch_removebutton \"%s\"\n", selectedName );
-	EngFuncs::ClientCmd( 1, command );
+	char c_command[512];
+	snprintf( c_command, 512, "touch_removebutton \"%s\"\n", selectedName );
+	EngFuncs::ClientCmd( 1, c_command );
 	model.Update();
 }
 
@@ -303,42 +303,42 @@ void CMenuTouchButtons::UpdateMP()
 
 void CMenuTouchButtons::SaveButton()
 {
-	char command[4096];
+	char c_command[4096];
 	char cmd[256];
 
 	Com_EscapeCommand( cmd, this->command.GetBuffer(), 256 );
 
 	if( name.GetBuffer()[0] )
 	{
-		snprintf( command, sizeof( command ), "touch_addbutton \"%s\" \"%s\" \"%s\"\n",
+		Q_snprintf( c_command, sizeof( c_command ), "touch_addbutton \"%s\" \"%s\" \"%s\"\n",
 			name.GetBuffer(),
 			texture.GetBuffer(),
 			cmd );
-		EngFuncs::ClientCmd( 0, command );
-		snprintf( command, sizeof( command ), "touch_setflags \"%s\" %i\n", name.GetBuffer(), curflags );
-		EngFuncs::ClientCmd( 0, command );
-		snprintf( command, sizeof( command ), "touch_setcolor \"%s\" %u %u %u %u\n", name.GetBuffer(),
+		EngFuncs::ClientCmd( 0, c_command );
+		Q_snprintf( c_command, sizeof( c_command ), "touch_setflags \"%s\" %i\n", name.GetBuffer(), curflags );
+		EngFuncs::ClientCmd( 0, c_command );
+		Q_snprintf( c_command, sizeof( c_command ), "touch_setcolor \"%s\" %u %u %u %u\n", name.GetBuffer(),
 			(uint)red.GetCurrentValue(),
 			(uint)green.GetCurrentValue(),
 			(uint)blue.GetCurrentValue(),
 			(uint)alpha.GetCurrentValue() );
-		EngFuncs::ClientCmd( 1, command );
+		EngFuncs::ClientCmd( 1, c_command );
 		name.Clear();
 	}
 	else
 	{
-		snprintf( command, sizeof( command ), "touch_settexture \"%s\" \"%s\"\n", selectedName, texture.GetBuffer() );
-		EngFuncs::ClientCmd( 0, command );
-		snprintf( command, sizeof( command ), "touch_setcommand \"%s\" \"%s\"\n", selectedName, cmd );
-		EngFuncs::ClientCmd( 0, command );
-		snprintf( command, sizeof( command ), "touch_setflags \"%s\" %i\n", selectedName, curflags );
-		EngFuncs::ClientCmd( 0, command );
-		snprintf( command, sizeof( command ), "touch_setcolor \"%s\" %u %u %u %u\n", selectedName,
+		Q_snprintf( c_command, sizeof( c_command ), "touch_settexture \"%s\" \"%s\"\n", selectedName, texture.GetBuffer() );
+		EngFuncs::ClientCmd( 0, c_command );
+		Q_snprintf( c_command, sizeof( c_command ), "touch_setcommand \"%s\" \"%s\"\n", selectedName, cmd );
+		EngFuncs::ClientCmd( 0, c_command );
+		Q_snprintf( c_command, sizeof( c_command ), "touch_setflags \"%s\" %i\n", selectedName, curflags );
+		EngFuncs::ClientCmd( 0, c_command );
+		Q_snprintf( c_command, sizeof( c_command ), "touch_setcolor \"%s\" %u %u %u %u\n", selectedName,
 			(uint)red.GetCurrentValue(),
 			(uint)green.GetCurrentValue(),
 			(uint)blue.GetCurrentValue(),
 			(uint)alpha.GetCurrentValue() );
-		EngFuncs::ClientCmd( 1, command );
+		EngFuncs::ClientCmd( 1, c_command );
 	}
 
 	model.Update();
