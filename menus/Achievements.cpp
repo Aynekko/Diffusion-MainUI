@@ -32,7 +32,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #define TOTAL_ACHIEVEMENTS 35
 
 // must be the same as in client
-const enum Achievements_e
+enum Achievements_e
 {
 	ACH_BULLETSFIRED = 0,	// 0 fire # bullets
 	ACH_JUMPS,				// 1 jump # times

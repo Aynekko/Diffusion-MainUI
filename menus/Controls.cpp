@@ -69,7 +69,7 @@ public:
 		return QM_LEFT;
 	}
 
-	const char *GetCellText( int line, int column )
+	const char *GetCellText( int line, int column ) override
 	{
 		if( keys.IsValidIndex( line ))
 		{
